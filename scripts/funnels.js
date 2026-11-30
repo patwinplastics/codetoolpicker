@@ -41,6 +41,7 @@ module.exports = function funnels(root) {
     "claude-fable-5-2-vs-opus-5-5/index.html": { base: "../", tools: ["claude-code", "copilot", "cursor"], stack: DEV },
     "jetbrains-air-subscriptions/index.html": { base: "../", tools: ["copilot", "codex", "claude-code", "cursor"], stack: DEV },
     "cursor-live-apps-vs-lovable-bolt/index.html": { base: "../", tools: ["cursor", "lovable", "bolt"], stack: BUILDER },
+    "devin-swe-2-billing-dec-1/index.html": { base: "../", tools: ["windsurf"], stack: DEV },
     "swe-2-flash-vs-swe-2/index.html": { base: "../", tools: ["windsurf", "cursor", "codex", "claude-code"], stack: DEV },
     "claude-max-vs-ultra/index.html": { base: "../", tools: ["claude-code", "codex", "copilot", "antigravity", "cursor"], stack: DEV },
     "jules-alternatives/index.html": { base: "../", tools: ["copilot", "codex", "claude-code", "cursor", "antigravity"], stack: DEV },
