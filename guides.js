@@ -40,6 +40,7 @@ window.TOOL_BADGES = {
 };
 
 window.GUIDES = [
+  { slug: "google-ai-ultra-plan-third-party-agents", title: "Gemini Ultra Plan in Other Agents", hook: "1 release live today, Ultra only, 5 models", cat: "news", tools: ["gemini"], date: "2026-12-02", icon: "🔑" },
   { slug: "cursor-is-now-grok-build", title: "Cursor Is Now Grok Build", hook: "Legacy Pro $20 maps to Premium $30. Switch?", cat: "pricing", tools: ["cursor"], date: "2026-12-01", icon: "⚖️" },
   { slug: "devin-swe-2-billing-dec-1", title: "SWE-2 free ends: Dec 1 costs", hook: "Billed from Dec 1. 6x pricier Jan 1.", cat: "pricing", tools: ["windsurf"], date: "2026-11-30", icon: "🧾" },
   { slug: "ai-coding-dev-setup", title: "Best AI coding dev setup", hook: "Free launcher. Pro is $10 a month for AI.", cat: "alternatives", tools: ["cursor", "all"], date: "2026-11-27", icon: "🧰" },
