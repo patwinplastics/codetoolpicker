@@ -27,6 +27,7 @@ module.exports = function funnels(root) {
     "codex-usage-limits/index.html": { base: "../", tools: ["codex", "claude-code", "copilot"], stack: DEV },
     "copilot-cli-vs-claude-code-vs-codex-cli/index.html": { base: "../", tools: ["copilot", "claude-code", "codex"], stack: DEV },
     "chatgpt-business-1-seat-codex/index.html": { base: "../", tools: ["codex", "claude-code", "copilot"], stack: DEV },
+    "amazon-ergo-free-coding-model/index.html": { base: "../", tools: ["claude-code", "codex"], stack: DEV },
     "google-ai-ultra-plan-third-party-agents/index.html": { base: "../", tools: ["antigravity"], stack: DEV },
     "gemini-subscription-dec-2/index.html": { base: "../", tools: ["antigravity", "cursor", "copilot", "claude-code", "codex"], stack: DEV },
     "gemini-4-neon-vs-opus-5-5-vs-gpt-6-2-astra/index.html": { base: "../", tools: ["antigravity", "claude-code", "codex", "copilot"], stack: DEV },

@@ -40,6 +40,7 @@ window.TOOL_BADGES = {
 };
 
 window.GUIDES = [
+  { slug: "amazon-ergo-free-coding-model", title: "Amazon Ergo: free, then what", hook: "$1 in, $3 out. Weights are free.", cat: "pricing", tools: ["claude", "codex"], date: "2026-12-03", icon: "🧮" },
   { slug: "google-ai-ultra-plan-third-party-agents", title: "Gemini Ultra Plan in Other Agents", hook: "1 release live today, Ultra only, 5 models", cat: "news", tools: ["gemini"], date: "2026-12-02", icon: "🔑" },
   { slug: "cursor-is-now-grok-build", title: "Cursor Is Now Grok Build", hook: "Legacy Pro $20 maps to Premium $30. Switch?", cat: "pricing", tools: ["cursor"], date: "2026-12-01", icon: "⚖️" },
   { slug: "devin-swe-2-billing-dec-1", title: "SWE-2 free ends: Dec 1 costs", hook: "Billed from Dec 1. 6x pricier Jan 1.", cat: "pricing", tools: ["windsurf"], date: "2026-11-30", icon: "🧾" },
