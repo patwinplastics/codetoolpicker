@@ -7,6 +7,7 @@
 //   stats   3 or 4 [big value, small label] pairs. Only numbers that are on the page.
 // Every fact must already be on the page. No em dashes.
 module.exports = {
+  "coding-agents-try-again-benchmark": { win: "One-shot rank can flip", verdict: "Sonnet 5 leads try 1. GPT-6 Sol leads by try 5. One company's test.", stats: [["+55-67%", "more SWE-bench-Live solves by try 5"], ["~10 pt", "Sonnet 5 lead on try 1, then flips"], ["95-97%", "Bench V2, three models by try 5"], ["5", "tries max, same workspace"]] },
   "amazon-ergo-free-coding-model": { win: "Free weights, paid tokens", verdict: "Default month: $5.31 on Ergo, $27.40 on Opus 5.5. The weights are the free part.", stats: [["$1 / $3", "per 1M tokens, in / out"], ["74.2%", "DeepSWE, Amazon-run"], ["1M", "context, 128K max out"], ["400+", "output tok/s on Bedrock"]] },
   "google-ai-ultra-plan-third-party-agents": { win: "Ultra only, for now", verdict: "OpenClaw is live for Ultra. fx claims the same. OpenCode is off in releases. Pro is out.", stats: [["1", "release live today (OpenClaw)"], ["5", "plan models, Hydrogen default"], ["$0", "per plan request in OpenClaw"], ["Daily", "pool per model, midnight PT"]] },
   "cursor-is-now-grok-build": { win: "Keep if Claude or GPT", verdict: "Mostly Claude or GPT? Keep legacy. Mostly Grok or Composer? Switch for 2x+ usage and X perks.", stats: [["Dec 7", "@Cursor tag becomes @Build"], ["3x", "more responsive Agents Window"], ["2x+", "first-party usage on new paid plans"], ["Permanent", "switching cannot be undone"]] },

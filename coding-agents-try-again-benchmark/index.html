@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name='impact-site-verification' value='83f48c6a-f7b9-45b3-8866-03f8600f0734'>
+  <title>Let agents try again: one-shot rankings flip</title>
+  <meta name="description" content="Databricks, Dec 3, 2026: Sonnet 5 leads GPT-6 Sol by nearly 10 points on attempt 1. By attempt 5, Sol leads by about 5. Retry budget calculator. One company's test." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://codetoolpicker.com/coding-agents-try-again-benchmark/" />
+  <meta property="og:title" content="Let agents try again: one-shot rankings flip" />
+  <meta property="og:description" content="Retries add 55 to 67% more SWE-bench-Live solves for the GPT-6 configs. The attempt-1 leader is not the attempt-5 leader." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://codetoolpicker.com/coding-agents-try-again-benchmark/" />
+  <meta property="og:site_name" content="CodeToolPicker" />
+  <meta property="og:image" content="https://codetoolpicker.com/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@codetoolpicker" />
+  <meta name="twitter:title" content="Let agents try again: rankings flip" />
+  <meta name="twitter:description" content="Sonnet 5 leads attempt 1. GPT-6 Sol leads by attempt 5. Databricks' own test, Dec 3, 2026." />
+  <meta name="twitter:image" content="https://codetoolpicker.com/og.png" />
+  <link rel="icon" href="/favicon-48x48.png" sizes="48x48" type="image/png" />
+  <link rel="icon" href="/favicon-96x96.png" sizes="96x96" type="image/png" />
+  <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#0b0f14" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../ui.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CodeToolPicker", "item": "https://codetoolpicker.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://codetoolpicker.com/#comparisons"}, {"@type": "ListItem", "position": 3, "name": "Let agents try again", "item": "https://codetoolpicker.com/coding-agents-try-again-benchmark/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Let agents try again: one-shot rankings flip", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "author": {"@type": "Organization", "name": "CodeToolPicker", "url": "https://codetoolpicker.com/"}, "publisher": {"@type": "Organization", "name": "CodeToolPicker", "url": "https://codetoolpicker.com/", "logo": {"@type": "ImageObject", "url": "https://codetoolpicker.com/apple-touch-icon.png"}}, "mainEntityOfPage": "https://codetoolpicker.com/coding-agents-try-again-benchmark/", "image": "https://codetoolpicker.com/og.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Does try again tell the agent which test failed?", "acceptedAnswer": {"@type": "Answer", "text": "No. Databricks' message reports how many evaluation checks passed out of how many ran, then asks the agent to keep going in the same workspace. It says check details are unavailable. The figure caption calls the idea \"Not quite right, try again.\""}}, {"@type": "Question", "name": "Which coding agent wins if I let it retry?", "acceptedAnswer": {"@type": "Answer", "text": "On Databricks' SWE-bench-Live slice (97 tasks), Sonnet 5 leads GPT-6 Sol by nearly 10 points on attempt 1, and GPT-6 Sol leads by about 5 points on attempt 5. On their internal Bench V2 (100 tasks), GPT-6 Astra starts 9 to 11 points ahead of Sonnet 5.5 and GPT-6 Sol, and those three land at 95-97% by attempt 5. This is one company's test, not a public leaderboard."}}, {"@type": "Question", "name": "Will five tries cost five times as much?", "acceptedAnswer": {"@type": "Answer", "text": "Worst case, yes, if every attempt costs about the same and you always use all of them. The calculator on this page is that multiplication. If the agent stops when the checks pass, you pay for fewer tries. Databricks did not publish a cost per attempt."}}, {"@type": "Question", "name": "Why did the same agent miss for all five tries?", "acceptedAnswer": {"@type": "Answer", "text": "On one SWE-bench-Live format task, the agent spent all 5 attempts improving CSV detection. The failing check was about invalid inputs. A passed-count does not say which check failed. If the next try looks like the last one, stop and name the real check."}}, {"@type": "Question", "name": "Is the 5.3x pull-request figure from this test?", "acceptedAnswer": {"@type": "Answer", "text": "No. Databricks says merged PRs per engineer rose about 5.3x over two years alongside agent use. Their chart titles that 5.3x and indexes Nov 2024 to 1x. The post does not say the try-again experiment caused the rise."}}]}</script>
+  <style>
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 14px 0 4px; }
+    .fact { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .fact .k { font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+    .fact .big { font-size: 1.35rem; font-weight: 900; line-height: 1.15; margin: 6px 0 4px; }
+    .fact p { margin: 0; color: var(--muted); font-size: .88rem; }
+    .fact.win { border-color: #6ee7b7; }
+    .note { font-size: .9em; color: var(--muted); }
+    code { font-size: .9em; }
+    .ks-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+    .ks-tabs button { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 99px; padding: 8px 12px; cursor: pointer; font: inherit; }
+    .ks-tabs button[aria-pressed="true"] { background: #6ee7b7; color: #062016; border-color: #6ee7b7; font-weight: 700; }
+    #budget .bill-fields, #prompt .bill-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 0 0 12px; }
+    #budget .bill-fields label, #prompt .bill-fields label { display: flex; flex-direction: column; gap: 4px; font-size: .82rem; font-weight: 700; }
+    #budget .bill-fields input, #prompt .bill-fields input { width: 100%; box-sizing: border-box; }
+    .bill-hero { display: grid; grid-template-columns: 1.1fr 1fr; gap: 12px; margin: 8px 0 14px; }
+    .bill-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .bill-card .k { font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin: 0; }
+    .bill-card .big { font-size: 2rem; font-weight: 900; margin: 4px 0; line-height: 1.1; }
+    .bill-card p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .prompt-out { white-space: pre-wrap; word-break: break-word; margin: 0 0 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92rem; line-height: 1.45; }
+    .tb-row { display: grid; grid-template-columns: 4.5rem 1fr auto; gap: 10px; align-items: center; font-size: .9rem; margin: 8px 0; }
+    .tb-track { height: 14px; background: var(--border); border-radius: 7px; overflow: hidden; }
+    .tb-track span { display: block; height: 100%; border-radius: 7px; background: #6ee7b7; }
+    @media (max-width: 640px) {
+      .bill-hero { grid-template-columns: 1fr; }
+      .fact .big { font-size: 1.2rem; }
+      .bill-card .big { font-size: 1.6rem; }
+      .tb-row { grid-template-columns: 1fr auto; }
+      .tb-track { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo"><a href="../" style="color:inherit;text-decoration:none">CodeTool<span>Picker</span></a></div>
+      <nav>
+        <a href="../#quiz">Quiz</a>
+        <a href="../#compare">Compare</a>
+        <a href="../#comparisons">Guides</a>
+        <a href="../ai-coding-tool-pricing/">Pricing</a>
+        <a href="../advertise/">Advertise</a>
+      </nav>
+    </header>
+    <p class="crumbs"><a href="../">Home</a> › <a href="../#comparisons">Guides</a> › Let agents try again</p>
+
+    <article>
+    <section class="hero">
+      <h1>Let agents try again: <span class="hl">rankings flip</span></h1>
+      <!-- UI:tldr -->
+      <div class="ui-tldr g-models">
+        <div class="ui-tldr-main">
+          <p class="ui-kicker">TL;DR · 🧠 Models</p>
+          <p class="ui-win"><span aria-hidden="true">🏆</span> One-shot rank can flip</p>
+          <p class="ui-verdict">Sonnet 5 leads try 1. GPT-6 Sol leads by try 5. One company's test.</p>
+          <div class="ui-stats"><div class="ui-stat"><b>+55-67%</b><span>more SWE-bench-Live solves by try 5</span></div><div class="ui-stat"><b>~10 pt</b><span>Sonnet 5 lead on try 1, then flips</span></div><div class="ui-stat"><b>95-97%</b><span>Bench V2, three models by try 5</span></div><div class="ui-stat"><b>5</b><span>tries max, same workspace</span></div></div>
+          <div class="cta-row ui-tldr-cta"><a class="btn btn-primary" href="#budget" data-ui-open>🧮 Open the calculator</a></div>
+        </div>
+        <img class="ui-tldr-art" src="../img/cat-models-sm.webp" srcset="../img/cat-models-sm.webp 480w, ../img/cat-models.webp 960w" sizes="(max-width: 700px) 92vw, 300px" width="480" height="270" alt="Models guide illustration: abstract glowing code editor windows" fetchpriority="high" />
+      </div>
+      <!-- /UI:tldr --><!-- UI:folds -->
+      <details class="ui-full"><summary>Read the full short answer</summary>
+        <p>One-shot boards score the first pass. People using Claude Code or Codex usually ask for another. Databricks tried that. On their SWE-bench-Live slice, the attempt-1 leader is not the attempt-5 leader.</p>
+      </details><!-- /UI:folds -->
+      <div class="badges">
+        <span class="badge best">One company's test</span>
+        <span class="badge">Up to 5 attempts</span>
+        <span class="badge">Codex and Claude Code</span>
+        <span class="badge money">Checked Dec 4, 2026</span>
+      </div>
+      <div class="facts">
+        <div class="fact win">
+          <div class="k">GPT-6, more solves</div>
+          <p class="big">+55-67%</p>
+          <p>SWE-bench-Live. Attempt 5 vs attempt 1, for the GPT-6 configs they ran.</p>
+        </div>
+        <div class="fact win">
+          <div class="k">Lead flips</div>
+          <p class="big">~10 pt</p>
+          <p>Sonnet 5 over GPT-6 Sol on attempt 1. Sol is about 5 points ahead by attempt 5.</p>
+        </div>
+        <div class="fact">
+          <div class="k">Bench V2</div>
+          <p class="big">95-97%</p>
+          <p>Astra, Sonnet 5.5, and GPT-6 Sol by attempt 5. Astra's start lead was 9 to 11 points.</p>
+        </div>
+        <div class="fact">
+          <div class="k">Their summary</div>
+          <p class="big">50%+</p>
+          <p>Pass rates, in Databricks' words. Bench V2's own gain is smaller: 8 to 23%.</p>
+        </div>
+      </div>
+      <p class="updated">Checked Dec 4, 2026 on <a href="https://www.databricks.com/blog/one-attempt-isnt-enough-letting-coding-agents-try-again-changes-leaderboard" rel="noopener">Databricks' Dec 3, 2026 post</a> (Krista Opsahl-Ong, Ivan Zhou, Erich Elsen). One company's research on its own setup, not an independent leaderboard. They sell <a href="https://docs.databricks.com/aws/en/ai-gateway/coding-agent-model-selection" rel="noopener">Smart Routing</a> in Unity AI Gateway.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#budget">Retry budget</a>
+        <a class="btn" href="#prompt">Copy the prompt</a>
+        <a class="btn" href="#boards">Two benchmarks</a>
+      </div>
+    </section>
+    <!-- UI:jump --><nav class="ui-jump" aria-label="On this page"><div class="ui-jump-in"><a href="#budget" class="ui-chip ui-chip-calc">🧮 Retry budget</a><a href="#prompt" class="ui-chip ui-chip-calc">🧮 Try again prompt</a><a href="#boards" class="ui-chip ui-chip-calc">🧮 Two benchmarks</a><a href="#method" class="ui-chip">How the test works</a><a href="#caveats" class="ui-chip">Read this first</a><a href="#use" class="ui-chip">On a real task</a><a href="#try" class="ui-chip">Try one</a><a href="#faq" class="ui-chip">FAQ</a></div><button type="button" class="ui-expand" hidden>Expand all</button></nav><!-- /UI:jump -->
+
+    <section class="panel ui-acc" id="budget">
+      <details class="ui-d" open><summary class="ui-sum"><h2>Retry budget</h2><span class="ui-tags"><span class="ui-tag ui-tag-calc">Interactive</span></span><span class="ui-chev" aria-hidden="true"></span></summary>
+      <div class="ui-body">
+      <p class="sub">Worst case only. Attempts times the cost of one attempt. No success curve, because Databricks did not publish one.</p>
+      <div class="ks-tabs calc" id="cost-mode" role="group" aria-label="How to enter cost">
+        <button type="button" data-mode="dollars" aria-pressed="true">Cost per attempt</button>
+        <button type="button" data-mode="tokens" aria-pressed="false">Tokens × price</button>
+      </div>
+      <div class="calc bill-fields" id="fields-dollars">
+        <label>Cost per attempt (USD)<input id="cost-each" type="number" min="0" step="0.01" value="1" inputmode="decimal"></label>
+        <label>Max attempts<input id="cost-n" type="number" min="1" max="99" step="1" value="5" inputmode="numeric"></label>
+      </div>
+      <div class="calc bill-fields" id="fields-tokens" hidden>
+        <label>Input tokens<input id="tok-in" type="number" min="0" step="1000" value="0" inputmode="numeric"></label>
+        <label>Output tokens<input id="tok-out" type="number" min="0" step="1000" value="0" inputmode="numeric"></label>
+        <label>Input $ per 1M<input id="price-in" type="number" min="0" step="0.01" value="0" inputmode="decimal"></label>
+        <label>Output $ per 1M<input id="price-out" type="number" min="0" step="0.01" value="0" inputmode="decimal"></label>
+        <label>Max attempts<input id="tok-n" type="number" min="1" max="99" step="1" value="5" inputmode="numeric"></label>
+      </div>
+      <div class="bill-hero" aria-live="polite">
+        <div class="bill-card">
+          <p class="k" id="cost-one-k">1 attempt</p>
+          <p class="big" id="cost-one">$1.00</p>
+          <p id="cost-one-note">Stop after the first result.</p>
+        </div>
+        <div class="bill-card">
+          <p class="k" id="cost-n-k">5 attempts, worst case</p>
+          <p class="big" id="cost-n-out">$5.00</p>
+          <p id="cost-n-note">Every try is billed. $4.00 more than stopping at one.</p>
+        </div>
+      </div>
+      <p class="note" id="cost-formula">Worst case = max attempts × cost of one attempt. The $1.00 starter is a placeholder, not a Databricks price. If the checks pass early, you pay for fewer tries. This box does not guess how often that happens.</p>
+    </div></details>
+    </section>
+
+    <section class="panel ui-acc" id="prompt">
+      <details class="ui-d" open><summary class="ui-sum"><h2>Try again prompt</h2><span class="ui-tags"><span class="ui-tag ui-tag-calc">Interactive</span></span><span class="ui-chev" aria-hidden="true"></span></summary>
+      <div class="ui-body">
+      <p class="sub">The feedback block in the post. It reports the passed count. It does not say which check failed.</p>
+      <div class="calc bill-fields">
+        <label>Checks passed<input id="chk-x" type="number" min="0" step="1" value="4" inputmode="numeric"></label>
+        <label>Checks run<input id="chk-y" type="number" min="0" step="1" value="10" inputmode="numeric"></label>
+      </div>
+      <p class="bill-card prompt-out" id="prompt-out">Your previous solution passed 4/10 evaluation checks. Continue improving your solution to the original task in this same workspace. Return the complete updated answer. Check details are unavailable.</p>
+      <div class="cta-row">
+        <button type="button" class="btn btn-primary" id="prompt-copy">Copy prompt</button>
+        <span class="meta" id="prompt-status" role="status"></span>
+      </div>
+      <p class="note" id="prompt-warn" hidden>Passed is higher than checks run. The post's line is a passed count out of checks run.</p>
+      <div class="fact" style="margin-top:12px">
+        <div class="k">Stop and hint</div>
+        <p class="big">5 tries, same miss</p>
+        <p>On a SWE-bench-Live format task, the agent spent all 5 attempts on CSV detection. The failing check was invalid inputs. If the next try looks like the last one, stop and name the real check. A count alone will not pull it off a wrong guess.</p>
+      </div>
+      <p class="note">The 4 and 10 above are example counts so you can see the sentence. They are not from the post. The figure caption calls the idea "Not quite right, try again." The copy button uses the feedback block, which is the count plus "check details are unavailable."</p>
+    </div></details>
+    </section>
+
+    <section class="panel ui-acc" id="boards">
+      <details class="ui-d" open><summary class="ui-sum"><h2>Two benchmarks</h2><span class="ui-tags"><span class="ui-tag ui-tag-calc">Interactive</span></span><span class="ui-chev" aria-hidden="true"></span></summary>
+      <div class="ui-body">
+      <p class="sub">Same rule on both: up to 5 attempts, same workspace, cumulative solve rate, high reasoning. Codex for OpenAI models. Claude Code for Anthropic models.</p>
+      <div class="ks-tabs calc" id="bench-tabs" role="tablist" aria-label="Benchmark">
+        <button type="button" id="tab-swe" role="tab" aria-pressed="true" aria-controls="panel-swe">SWE-bench-Live</button>
+        <button type="button" id="tab-v2" role="tab" aria-pressed="false" aria-controls="panel-v2">Databricks Bench V2</button>
+      </div>
+
+      <div id="panel-swe" role="tabpanel" aria-labelledby="tab-swe">
+        <div class="facts">
+          <div class="fact"><div class="k">Tasks</div><p class="big">97</p><p>Curated so the ground-truth patch passed in three separate runs. Flaky tasks were dropped.</p></div>
+          <div class="fact win"><div class="k">Attempt 1</div><p class="big">Sonnet 5</p><p>Leads GPT-6 Sol by nearly 10 points.</p></div>
+          <div class="fact win"><div class="k">Attempt 5</div><p class="big">GPT-6 Sol</p><p>Leads Sonnet 5 by about 5 points.</p></div>
+          <div class="fact"><div class="k">GPT-6 configs</div><p class="big">+55-67%</p><p>More tasks solved by attempt 5 than on attempt 1.</p></div>
+        </div>
+        <div class="tb-row"><span>Try 1</span><div class="tb-track" aria-hidden="true"><span style="width:100%"></span></div><span>Sonnet 5, nearly 10 pts ahead</span></div>
+        <div class="tb-row"><span>Try 5</span><div class="tb-track" aria-hidden="true"><span style="width:50%"></span></div><span>GPT-6 Sol, about 5 pts ahead</span></div>
+        <p class="note">Bar length is the lead in points, from the article text. It is not a solve rate. "Nearly 10" and "about 5" are Databricks' words, so the bar is a sketch of that gap.</p>
+        <p>Older model versions on this bench. The footnote says they found contamination in some of the latest frontier models, so they used the last versions where they detected none. Bench V2, below, used the latest models because that bench is internal.</p>
+        <p class="note">Chart title, read from the Databricks chart: "Performance over N=5 Attempts on SWE-bench-Live." Subtitle: "Mean across 3 independent runs on high reasoning." Named lines: GPT-6 Astra, Opus 5, GPT-6 Sol, Sonnet 5, GPT-6 Luna. The dots are not numbered, so this page does not quote a per-attempt percent. Public set: <a href="https://swe-bench-live.github.io/" rel="noopener">SWE-bench-Live</a>. A different one-shot board, with dollars: <a href="../terminal-bench-4-1-cost-per-point/">Terminal-Bench 4.1 cost per point</a>.</p>
+      </div>
+
+      <div id="panel-v2" role="tabpanel" aria-labelledby="tab-v2" hidden>
+        <div class="facts">
+          <div class="fact"><div class="k">Tasks</div><p class="big">100</p><p>Internal. Built from their own agent use. Prompt, repo commit, workspace files, and a rubric.</p></div>
+          <div class="fact"><div class="k">Attempt 1</div><p class="big">9-11 pt</p><p>GPT-6 Astra leads both Sonnet 5.5 and GPT-6 Sol.</p></div>
+          <div class="fact win"><div class="k">Attempt 5</div><p class="big">95-97%</p><p>Those three models. The gap mostly closes.</p></div>
+          <div class="fact"><div class="k">Six agents</div><p class="big">+8-23%</p><p>More tasks by attempt 5 than attempt 1. The bench starts higher, so the percent gain is smaller.</p></div>
+        </div>
+        <p>Their summary line is "enough to improve pass rates by 50% or more." On this bench the six agents gain 8 to 23%. The 55 to 67% figure is the GPT-6 configs on SWE-bench-Live, not Bench V2.</p>
+        <p class="note">Chart title, read from the Databricks chart: "Performance over N=5 Attempts on Databricks Bench V2." Same subtitle: mean of 3 runs at high reasoning. Named lines: Opus 5.5, Astra, GPT-6 Sol, Sonnet 5.5, GPT-6 Luna, Haiku 5.5. The post's text calls that Astra line GPT-6 Astra. Dots are not numbered. Unconfirmed: any exact percent at attempt 1, 2, 3, or 4. Bench V2 extends their earlier internal bench, described in <a href="https://www.databricks.com/blog/benchmarking-coding-agents-databricks-multi-million-line-codebase" rel="noopener">this older post</a>. We did not pull scores from that older post.</p>
+      </div>
+    </div></details>
+    </section>
+
+    <section class="panel ui-acc" id="method">
+      <details class="ui-d"><summary class="ui-sum"><h2>How the test works</h2><span class="ui-tags"></span><span class="ui-chev" aria-hidden="true"></span></summary>
+      <div class="ui-body">
+      <p class="sub">A normal coding bench, then one bland retry if the checks fail. No second agent writing a critique.</p>
+      <div class="badges" aria-label="Up to five attempts in one workspace">
+        <span class="badge best">1 first try</span>
+        <span class="badge">2</span>
+        <span class="badge">3</span>
+        <span class="badge">4</span>
+        <span class="badge">5 stop</span>
+      </div>
+      
+      <div class="ui-cards">
+        <div class="ui-card"><h3>What the agent hears</h3>
+      <ul>
+        <li>How many checks passed, and how many ran.</li>
+        <li>Keep working the original task in the same workspace.</li>
+        <li>Return the full updated answer.</li>
+        <li>Check details are unavailable. No list of failures. No hint.</li>
+      </ul>
+      </div>
+        <div class="ui-card"><h3>What gets scored</h3>
+      <ul>
+        <li>Cumulative solve rate: tasks finished inside the first N attempts.</li>
+        <li>Stops when the solution passes, or when 5 attempts are used.</li>
+        <li>High reasoning effort on every model.</li>
+        <li>Codex runs the OpenAI models. Claude Code runs the Anthropic models.</li>
+      </ul>
+      </div>
+        <div class="ui-card"><h3>What they skipped</h3>
+      <ul>
+        <li>A simulated human that writes a custom critique.</li>
+        <li>They say that second agent can leak the answer or add bias.</li>
+        <li>The caption's phrase is "Not quite right, try again." The pasted block is the count.</li>
+      </ul></div>
+      </div>
+      <p class="note">Same model in another harness can score differently. <a href="../copilot-cli-vs-claude-code-vs-codex-cli/">Our harness check</a> found most same-model pairs within 4 points. <a href="../claude-code-vs-codex/">Claude Code vs Codex</a> is the plan and limit comparison.</p>
+    </div></details>
+    </section>
+
+    <section class="panel ui-acc" id="caveats">
+      <details class="ui-d"><summary class="ui-sum"><h2>Read this first</h2><span class="ui-tags"></span><span class="ui-chev" aria-hidden="true"></span></summary>
+      <div class="ui-body">
+      <ul>
+        <li><strong>Their lab, their agents.</strong> Quote it as Databricks' result. It is not a public board with a published harness you can re-run from this page.</li>
+        <li><strong>They sell the product this informs.</strong> The post says the method helps them tune <a href="https://docs.databricks.com/aws/en/ai-gateway/coding-agent-model-selection" rel="noopener">Unity AI Gateway Smart Routing</a> and <a href="https://docs.databricks.com/aws/en/genie/" rel="noopener">Genie</a> / Genie Code. Smart Routing picks a model for a coding task.</li>
+        <li><strong>Two different model sets.</strong> SWE-bench-Live used older versions after they found contamination in some latest frontier models. Bench V2 used the latest, because the tasks are internal. The charts match that: Sonnet 5 and Opus 5 on the public slice, Sonnet 5.5 and Opus 5.5 on Bench V2. Read from the chart labels.</li>
+        <li><strong>No per-attempt percents on the dots.</strong> We read the titles, the subtitles, and the model names. We did not read a number off a point, so none are printed here.</li>
+        <li><strong>Charts say each line is a mean of 3 runs</strong> at high reasoning. The "three runs" in the SWE-bench-Live paragraph are also how they filtered tasks (the ground-truth patch had to pass three times). Those are two different uses of "three."</li>
+        <li><strong>~5.3x merged PRs per engineer</strong> over two years is a separate internal figure. The chart title is "PRs per engineer grew 5.3x in two years," the end dot is labeled ~5.3x, and the footer says indexed to Nov 2024 = 1x. Read from the Databricks chart. The post says this happened alongside agent use. It does not say try-again caused it. Intermediate dots are not numbered.</li>
+        <li><strong>"50% or more"</strong> is their summary sentence. The two ranges they actually give are 55 to 67% (GPT-6 on SWE-bench-Live) and 8 to 23% (six agents on Bench V2).</li>
+      </ul>
+    </div></details>
+    </section>
+
+    <section class="panel ui-acc" id="use">
+      <details class="ui-d"><summary class="ui-sum"><h2>On a real task</h2><span class="ui-tags"></span><span class="ui-chev" aria-hidden="true"></span></summary>
+      <div class="ui-body">
+      
+      <div class="ui-cards">
+        <div class="ui-card"><h3>Rank the retry, not the first shot</h3>
+      <p>If you always send a follow-up, an attempt-1 board can pick the wrong agent. On this SWE-bench-Live slice, Sonnet 5 wins the first shot and GPT-6 Sol wins by attempt 5. Compare <a href="../claude-code-vs-codex/">Claude Code and Codex</a> on price and limits, then try your own task with a retry.</p>
+      </div>
+        <div class="ui-card"><h3>Pay for the budget you will actually use</h3>
+      <p>Five failed tries is about five times one try, if each pass burns a similar bill. Use the calculator above with your own cost. <a href="../terminal-bench-4-1-cost-per-point/">Terminal-Bench 4.1</a> is a different board: one score and a full-run dollar total, not a retry curve.</p>
+      </div>
+        <div class="ui-card"><h3>Hint after a repeated miss</h3>
+      <p>The CSV case used all 5 attempts on the wrong idea. After two tries that look the same, paste the failing check. The count-only line is for measuring recovery. It is a weak way to finish a task you care about.</p></div>
+      </div>
+    </div></details>
+    </section>
+    <!-- PRERENDER:try -->
+    <section class="panel try" id="try">
+      <h2>Ready to try one?</h2>
+      <p class="sub">Every tool here can be cancelled monthly, so the fastest way to decide is a real task on each.</p>
+      <div class="try-grid">
+        <div class="try-item">
+          <h3>Claude Code</h3>
+          <p class="meta"><strong>Start on:</strong> Pro $20. Start here. Includes Claude Code with usage limits; $17/mo if you pay $200 for the year.</p>
+          <div class="cta-row">
+            <a href="https://claude.com/product/claude-code" rel="noopener" class="btn btn-primary" data-link="claude-code">Get Claude Code &rarr;</a>
+            <a class="btn" href="../ai-coding-tool-pricing/#plans-claude-code">All Claude Code plans</a>
+          </div>
+        </div>
+        <div class="try-item">
+          <h3>OpenAI Codex</h3>
+          <p class="meta"><strong>Start on:</strong> Plus $20. Most developers: Codex in the CLI, IDE extension, web and iOS, plus cloud tasks and automatic code review.</p>
+          <div class="cta-row">
+            <a href="https://developers.openai.com/codex" rel="noopener" class="btn btn-primary" data-link="codex">Try OpenAI Codex free &rarr;</a>
+            <a class="btn" href="../ai-coding-tool-pricing/#plans-codex">All OpenAI Codex plans</a>
+          </div>
+        </div></div>
+      
+    </section>
+    <!-- /PRERENDER:try -->
+
+    <section class="panel ui-acc" id="faq">
+      <details class="ui-d" open><summary class="ui-sum"><h2>FAQ</h2><span class="ui-tags"><span class="ui-tag">5 questions</span></span><span class="ui-chev" aria-hidden="true"></span></summary>
+      <div class="ui-body">
+      
+      <details class="ui-faq"><summary><h3>Does try again tell the agent which test failed?</h3></summary><div class="ui-faq-a">
+      <p>No. The message reports how many evaluation checks passed out of how many ran, then says to continue in the same workspace and that check details are unavailable. The figure caption calls the idea "Not quite right, try again."</p>
+      </div></details>
+      <details class="ui-faq"><summary><h3>Which coding agent wins if I let it retry?</h3></summary><div class="ui-faq-a">
+      <p>On their SWE-bench-Live slice, Sonnet 5 leads GPT-6 Sol by nearly 10 points on attempt 1, and GPT-6 Sol leads by about 5 points on attempt 5. On Bench V2, GPT-6 Astra starts 9 to 11 points ahead of Sonnet 5.5 and GPT-6 Sol, and those three land at 95-97% by attempt 5. One company's test.</p>
+      </div></details>
+      <details class="ui-faq"><summary><h3>Will five tries cost five times as much?</h3></summary><div class="ui-faq-a">
+      <p>Worst case, yes, when every attempt costs about the same and you use all of them. The calculator is that multiplication. An early pass costs less. Databricks did not publish a dollar cost for these runs.</p>
+      </div></details>
+      <details class="ui-faq"><summary><h3>Why did the same agent miss for all five tries?</h3></summary><div class="ui-faq-a">
+      <p>On one format-detection task, all 5 attempts went into CSV detection. The failing check was invalid inputs. The retry message never named that check.</p>
+      </div></details>
+      <details class="ui-faq"><summary><h3>Is the 5.3x pull-request figure from this test?</h3></summary><div class="ui-faq-a">
+      <p>No. It is their internal count of merged PRs per engineer over two years, shown on a chart indexed to Nov 2024. The post ties it to adopting coding agents, not to this retry experiment.</p></div></details>
+    </div></details>
+    </section>
+    <!-- PRERENDER:stack -->
+    <section class="panel stack" id="ship">
+      <h2>Ship your app: the rest of the stack</h2>
+      <p class="sub">Picked your AI coding tool? These are the usual next costs. Free tiers first, and prices checked Oct 20, 2026 on each vendor's pricing page.</p>
+      <div class="stack-grid">
+        <div class="stack-group">
+          <h3>Code review</h3>
+          <p class="meta">AI writes code fast; something should read it before it ships.</p>
+          <ul class="stack-list"><li><a href="https://www.coderabbit.ai" rel="noopener" data-link="coderabbit"><strong>CodeRabbit</strong></a><span>AI review on every pull request, in GitHub or GitLab</span><small>Free for public repos; Essentials $24/user/mo billed annually ($30 monthly)</small></li></ul>
+          <p class="meta tiny">Already paying for Copilot or Codex Plus? Both include AI pull request review, so try that first.</p>
+        </div>
+        <div class="stack-group">
+          <h3>Hosting</h3>
+          <p class="meta">Where your app lives once it works on your machine.</p>
+          <ul class="stack-list"><li><a href="https://vercel.com" rel="noopener" data-link="vercel"><strong>Vercel</strong></a><span>Next.js and front-end apps</span><small>Hobby free (personal, non-commercial); Pro $20/mo per developer seat</small></li><li><a href="https://join.netlify.com/sfop8nkiwjbv" rel="sponsored nofollow noopener" data-link="netlify"><strong>Netlify</strong> <span class="tag ref">referral</span></a><span>Static sites and front ends, unlimited Pro members</span><small>Free; Personal $9/mo; Pro $20/mo with unlimited members</small></li><li><a href="https://railway.com" rel="noopener" data-link="railway"><strong>Railway</strong></a><span>Back ends, workers and databases with no server setup</span><small>Free trial $5 credit; Hobby $5/mo incl. $5 usage; Pro $20/mo</small></li><li><a href="https://render.com" rel="noopener" data-link="render"><strong>Render</strong></a><span>Heroku-style web services, cron jobs and Postgres</span><small>Hobby $0 + compute; Pro $25/mo + compute</small></li></ul>
+          
+        </div>
+        <div class="stack-group">
+          <h3>Database and auth</h3>
+          <p class="meta">Most AI-built apps need a Postgres database and logins.</p>
+          <ul class="stack-list"><li><a href="https://supabase.com" rel="noopener" data-link="supabase"><strong>Supabase</strong></a><span>Postgres + auth + storage in one; Lovable and Bolt connect to it</span><small>Free (2 projects, pause after 1 week idle); Pro from $25/mo</small></li><li><a href="https://neon.com" rel="noopener" data-link="neon"><strong>Neon</strong></a><span>Serverless Postgres with branching, pay for what you use</span><small>Free (100 projects); paid plans usage-based</small></li></ul>
+          
+        </div>
+        <div class="stack-group">
+          <h3>Domain name</h3>
+          <p class="meta">A real domain for your app.</p>
+          <ul class="stack-list"><li><a href="https://www.cloudflare.com/products/registrar/" rel="noopener" data-link="cloudflare"><strong>Cloudflare Registrar</strong></a><span>Domains at cost with no markup</span><small>Wholesale price per TLD</small></li><li><a href="https://porkbun.com" rel="noopener" data-link="porkbun"><strong>Porkbun</strong></a><span>Cheap domains with free WHOIS privacy</span><small>Varies by TLD</small></li><li><a href="https://www.namecheap.com" rel="noopener" data-link="namecheap"><strong>Namecheap</strong></a><span>Popular registrar with hosting and email add-ons</span><small>Varies by TLD</small></li></ul>
+          
+        </div></div>
+      <p class="meta tiny aff-note">Referral link: we may earn a commission at no extra cost to you. It never changes our picks.</p>
+    </section>
+    <!-- /PRERENDER:stack -->
+
+    <section class="panel ui-acc" id="related">
+      <details class="ui-d"><summary class="ui-sum"><h2>Related guides</h2><span class="ui-tags"></span><span class="ui-chev" aria-hidden="true"></span></summary>
+      <div class="ui-body">
+      <ul class="related">
+        <li><a href="../claude-code-vs-codex/">Claude Code vs Codex<small>Same $20 start. Different limits.</small></a></li>
+        <li><a href="../terminal-bench-4-1-cost-per-point/">Terminal-Bench 4.1: cost per point<small>A one-shot board, with the bill.</small></a></li>
+        <li><a href="../copilot-cli-vs-claude-code-vs-codex-cli/">Same model, different harness<small>20 of 21 pairs within 4 points.</small></a></li>
+      </ul>
+    </div></details>
+    </section>
+
+    <section class="panel ui-acc" id="disclosure">
+      <details class="ui-d"><summary class="ui-sum"><h2>Editorial disclosure</h2><span class="ui-tags"></span><span class="ui-chev" aria-hidden="true"></span></summary>
+      <div class="ui-body">
+      <p><strong>Rankings are not for sale.</strong> Sponsored placements and affiliate links are always labeled, and they never change our recommendations, quiz results, prices, or comparison data. <strong>Links marked "referral" are affiliate links (Netlify):</strong> if you buy through them, we may earn a commission at no extra cost to you. Every other link is a plain link that pays us nothing, and pricing source links are never affiliate links. <a href="../advertise/#policy">Editorial policy</a>.</p>
+    </div></details>
+    </section>
+    </article>
+
+    <footer>
+      <p><a href="../">← Back to the AI Coding Tool Picker</a> · <a href="../ai-coding-tool-pricing/">Pricing &amp; plans calculator</a></p>
+      <p>More guides: <a href="../claude-code-vs-codex/">Claude Code vs Codex</a> · <a href="../terminal-bench-4-1-cost-per-point/">Terminal-Bench 4.1</a> · <a href="../copilot-cli-vs-claude-code-vs-codex-cli/">Harness check</a></p>
+      <p>Not affiliated with Databricks, OpenAI, or Anthropic. The Databricks, SWE-bench-Live, and docs links on this page are plain links.</p>
+      <p>Contact, sponsorships, and corrections: <a href="mailto:sponsors@codetoolpicker.com">sponsors@codetoolpicker.com</a> · <a href="../advertise/">Advertise with us</a></p>
+      <p class="meta" id="analytics-note">We use GoatCounter, a privacy-friendly counter with no cookies, to count visits.</p>
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var mode = "dollars";
+
+      function num(id) {
+        var el = document.getElementById(id);
+        var n = parseFloat(el.value);
+        return isFinite(n) && n > 0 ? n : 0;
+      }
+      function attempts(id) {
+        var n = Math.round(num(id));
+        if (n < 1) n = 1;
+        if (n > 99) n = 99;
+        return n;
+      }
+      function money(n) {
+        if (!isFinite(n) || n < 0) n = 0;
+        if (n > 0 && n < 0.01) return "$" + n.toFixed(4);
+        return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      function perAttempt() {
+        if (mode === "tokens") {
+          return (num("tok-in") * num("price-in") + num("tok-out") * num("price-out")) / 1e6;
+        }
+        return num("cost-each");
+      }
+      function runCost() {
+        var n = attempts(mode === "tokens" ? "tok-n" : "cost-n");
+        var each = perAttempt();
+        var all = each * n;
+        document.getElementById("cost-one-k").textContent = "1 attempt";
+        document.getElementById("cost-one").textContent = money(each);
+        document.getElementById("cost-one-note").textContent = mode === "tokens"
+          ? "From your token counts and prices. Not a vendor rate."
+          : "Stop after the first result.";
+        document.getElementById("cost-n-k").textContent = n + (n === 1 ? " attempt, worst case" : " attempts, worst case");
+        document.getElementById("cost-n-out").textContent = money(all);
+        document.getElementById("cost-n-note").textContent = "Every try is billed. " + money(Math.max(0, all - each)) + " more than stopping at one.";
+        var formula = "Worst case = " + n + " × " + money(each) + ". ";
+        if (mode === "tokens") formula += "One attempt = (input tokens × input $ + output tokens × output $) / 1,000,000. Prices are per million tokens, whatever you type. ";
+        else formula += "The number in the box is your cost, not a Databricks price. ";
+        formula += "If the checks pass early, you pay for fewer tries. This box does not guess how often that happens.";
+        document.getElementById("cost-formula").textContent = formula;
+      }
+
+      document.getElementById("cost-mode").addEventListener("click", function (e) {
+        var btn = e.target.closest("button");
+        if (!btn) return;
+        mode = btn.getAttribute("data-mode");
+        var dollars = mode === "dollars";
+        document.getElementById("fields-dollars").hidden = !dollars;
+        document.getElementById("fields-tokens").hidden = dollars;
+        document.querySelectorAll("#cost-mode button").forEach(function (b) {
+          b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+        });
+        if (dollars) document.getElementById("cost-n").value = attempts("tok-n");
+        else document.getElementById("tok-n").value = attempts("cost-n");
+        runCost();
+      });
+      ["cost-each", "cost-n", "tok-in", "tok-out", "price-in", "price-out", "tok-n"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", runCost);
+      });
+      runCost();
+
+      function promptText() {
+        var x = Math.round(num("chk-x"));
+        var y = Math.round(num("chk-y"));
+        return "Your previous solution passed " + x + "/" + y + " evaluation checks. Continue improving your solution to the original task in this same workspace. Return the complete updated answer. Check details are unavailable.";
+      }
+      function runPrompt() {
+        document.getElementById("prompt-out").textContent = promptText();
+        var x = Math.round(num("chk-x"));
+        var y = Math.round(num("chk-y"));
+        document.getElementById("prompt-warn").hidden = !(y > 0 && x > y);
+      }
+      document.getElementById("chk-x").addEventListener("input", runPrompt);
+      document.getElementById("chk-y").addEventListener("input", runPrompt);
+      document.getElementById("prompt-copy").addEventListener("click", function () {
+        var text = promptText();
+        var status = document.getElementById("prompt-status");
+        var settled = false;
+        function mark(msg) { if (settled) return; settled = true; status.textContent = msg; }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          var ok = false;
+          try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+          document.body.removeChild(ta);
+          mark(ok ? "Copied" : "Select the prompt above and copy it");
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { mark("Copied"); }, fallback);
+          setTimeout(fallback, 400);
+        } else {
+          fallback();
+        }
+      });
+
+      function showBench(which) {
+        var swe = which === "swe";
+        document.getElementById("panel-swe").hidden = !swe;
+        document.getElementById("panel-v2").hidden = swe;
+        document.getElementById("tab-swe").setAttribute("aria-pressed", swe ? "true" : "false");
+        document.getElementById("tab-v2").setAttribute("aria-pressed", swe ? "false" : "true");
+      }
+      document.getElementById("bench-tabs").addEventListener("click", function (e) {
+        var btn = e.target.closest("button");
+        if (!btn) return;
+        showBench(btn.id === "tab-swe" ? "swe" : "v2");
+      });
+    })();
+  </script>
+  <script src="../ui.js" defer></script>
+  <script data-goatcounter="https://codetoolpicker.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
