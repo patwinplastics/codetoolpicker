@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name='impact-site-verification' value='83f48c6a-f7b9-45b3-8866-03f8600f0734'>
+  <title>FrontierCS 2: what each passed task costs</title>
+  <meta name="description" content="Checked Dec 7, 2026. GPT-6.2 Astra passes 32 of 48 FrontierCS 2 tasks at $26.29 a run. GPT-6.2 Sol passes 26 at $2.08. Budget picker and cost per pass." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://codetoolpicker.com/frontiercs-2-beat-the-paper-authors/" />
+  <meta property="og:title" content="FrontierCS 2: what each passed task costs" />
+  <meta property="og:description" content="Astra passes 32 of 48. A $2.08 Sol run ties a $9.44 Carbon run at 26. About 10x cheaper per pass." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://codetoolpicker.com/frontiercs-2-beat-the-paper-authors/" />
+  <meta property="og:site_name" content="CodeToolPicker" />
+  <meta property="og:image" content="https://codetoolpicker.com/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@codetoolpicker" />
+  <meta name="twitter:title" content="FrontierCS 2: what each pass costs" />
+  <meta name="twitter:description" content="32/48 for Astra at $26.29. Sol ties Carbon's 26 passes for $2.08." />
+  <meta name="twitter:image" content="https://codetoolpicker.com/og.png" />
+  <link rel="icon" href="/favicon-48x48.png" sizes="48x48" type="image/png" />
+  <link rel="icon" href="/favicon-96x96.png" sizes="96x96" type="image/png" />
+  <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#0b0f14" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../ui.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CodeToolPicker", "item": "https://codetoolpicker.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://codetoolpicker.com/#comparisons"}, {"@type": "ListItem", "position": 3, "name": "FrontierCS 2: what each pass costs", "item": "https://codetoolpicker.com/frontiercs-2-beat-the-paper-authors/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "FrontierCS 2: what each passed task costs", "datePublished": "2026-12-07", "dateModified": "2026-12-07", "author": {"@type": "Organization", "name": "CodeToolPicker", "url": "https://codetoolpicker.com/"}, "publisher": {"@type": "Organization", "name": "CodeToolPicker", "url": "https://codetoolpicker.com/", "logo": {"@type": "ImageObject", "url": "https://codetoolpicker.com/apple-touch-icon.png"}}, "mainEntityOfPage": "https://codetoolpicker.com/frontiercs-2-beat-the-paper-authors/", "image": "https://codetoolpicker.com/og.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which agent passes the most FrontierCS 2 tasks?", "acceptedAnswer": {"@type": "Answer", "text": "GPT-6.2 Astra in Codex CLI, 32 of 48, at a mean $26.29 a run on the frontier-cs.org board (page banner December 5, 2026, data file December 6, 2026). Claude Opus 5.5 is next at 28 of 48."}}, {"@type": "Question", "name": "Which agent is cheapest per passed task?", "acceptedAnswer": {"@type": "Answer", "text": "DeepSeek V4.1 Flash, about $0.88 a pass from a $0.11 mean run and 6 passes. Among agents that pass 26 tasks, GPT-6.2 Sol is about $3.84 a pass. Both figures are our arithmetic: mean cost times 48, divided by passes."}}, {"@type": "Question", "name": "What does a FrontierCS 2 pass require?", "acceptedAnswer": {"@type": "Answer", "text": "The agent gets one 5-hour attempt. It has to beat the paper authors' released code on every metric of the hidden workloads. A higher average score is not enough."}}, {"@type": "Question", "name": "Why is Gemini 4 Carbon's cost marked as an estimate?", "acceptedAnswer": {"@type": "Answer", "text": "frontier-cs.org says Gemini 4 Carbon has no public price, and its cost is estimated at Gemini 4 Argon prices. The board shows a mean of $9.44 a run."}}, {"@type": "Question", "name": "Does FrontierCS 2 measure everyday coding?", "acceptedAnswer": {"@type": "Answer", "text": "It measures research reimplementation: put back a deleted paper contribution and beat the authors. Everyday app work is a different job. See the Terminal-Bench 4.1 cost page for a coding-agent board."}}]}</script>
+  <style>
+    .facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 8px 0 0; }
+    .fact { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .fact h3 { font-size: 1.02rem; margin: 8px 0 6px; }
+    .fact p { margin: 0; color: var(--muted); font-size: .92rem; }
+    .fact .k { font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    .fact.warn { border-color: #f59e0b; }
+    .fact.win { border-color: #6ee7b7; }
+    .big, .fact .big { font-size: 2.1rem; font-weight: 900; line-height: 1.1; color: var(--text); margin: 6px 0 4px; }
+    .note { font-size: .9em; color: var(--muted); }
+    article h2 { margin-top: 0; }
+    .tb-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+    .tb-tabs button { background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 99px; padding: 6px 12px; cursor: pointer; font: inherit; font-size: .88rem; }
+    .tb-tabs button[aria-pressed=true] { background: #6ee7b7; color: #062016; border-color: #6ee7b7; font-weight: 700; }
+    .tb-bars { display: grid; gap: 6px; }
+    .tb-row { display: grid; grid-template-columns: minmax(140px, 1.4fr) 3fr minmax(72px, auto); gap: 10px; align-items: center; font-size: .9rem; }
+    .tb-row .nm small { display: block; color: var(--muted); font-size: .75rem; }
+    .tb-track { height: 14px; background: var(--border); border-radius: 7px; overflow: hidden; }
+    .tb-track span { display: block; height: 100%; border-radius: 7px; }
+    .tb-val { font-weight: 800; color: var(--text); text-align: right; }
+    .legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: .8rem; color: var(--muted); margin-top: 8px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+    .budget-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; margin-bottom: 8px; }
+    .budget-row label { display: flex; flex-direction: column; gap: 4px; font-weight: 700; font-size: .88rem; }
+    #budget { width: 8.5rem; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
+    .checkline { display: flex; gap: 8px; align-items: flex-start; margin: 4px 0 12px; font-size: .92rem; }
+    .pick-list { margin: 8px 0 0; padding: 0; list-style: none; }
+    .pick-list li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--border); font-size: .92rem; }
+    .pick-list li span { color: var(--muted); text-align: right; }
+    @media (max-width: 900px) { .facts { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) {
+      .facts { grid-template-columns: 1fr 1fr; }
+      .fact .big { font-size: 1.5rem; }
+      .tb-row { grid-template-columns: 1fr auto; }
+      .tb-track { grid-column: 1 / -1; grid-row: 2; }
+      .pick-list li { flex-direction: column; gap: 2px; }
+      .pick-list li span { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo"><a href="../" style="color:inherit;text-decoration:none">CodeTool<span>Picker</span></a></div>
+      <nav>
+        <a href="../#quiz">Quiz</a>
+        <a href="../#compare">Compare</a>
+        <a href="../#comparisons">Guides</a>
+        <a href="../ai-coding-tool-pricing/">Pricing</a>
+        <a href="../advertise/">Advertise</a>
+      </nav>
+    </header>
+    <p class="crumbs"><a href="../">Home</a> / <a href="../#comparisons">Guides</a> / FrontierCS 2: what each pass costs</p>
+
+    <article>
+    <section class="hero">
+      <h1>Can your agent <span class="hl">beat the authors</span>?</h1>
+      <!-- UI:tldr -->
+      <div class="ui-tldr g-models">
+        <div class="ui-tldr-main">
+          <p class="ui-kicker">TL;DR · 🧠 Models</p>
+          <p class="ui-win"><span aria-hidden="true">🏆</span> Astra passes, Sol is cheaper</p>
+          <p class="ui-verdict">Astra passes 32 of 48. Sol passes 26 for $2.08 a run, about $3.84 a pass.</p>
+          <div class="ui-stats"><div class="ui-stat"><b>32/48</b><span>top passes, GPT-6.2 Astra</span></div><div class="ui-stat"><b>$2.08</b><span>Sol run, same 26 as Carbon</span></div><div class="ui-stat"><b>$3.84</b><span>our math, Sol per pass</span></div><div class="ui-stat"><b>~10x</b><span>Sol vs Astra per pass</span></div></div>
+          <div class="cta-row ui-tldr-cta"><a class="btn btn-primary" href="#picker" data-ui-open>🧮 Open the calculator</a></div>
+        </div>
+        <img class="ui-tldr-art" src="../img/cat-models-sm.webp" srcset="../img/cat-models-sm.webp 480w, ../img/cat-models.webp 960w" sizes="(max-width: 700px) 92vw, 300px" width="480" height="270" alt="Models guide illustration: abstract glowing code editor windows" fetchpriority="high" />
+      </div>
+      <!-- /UI:tldr --><!-- UI:folds -->
+      <details class="ui-full"><summary>Read the full short answer</summary>
+        <p>FrontierCS 2 deletes the key idea from 48 published CS papers and gives an agent one 5-hour try to write it back better. GPT-6.2 Astra passes 32. GPT-6.2 Sol passes 26 for $2.08 a run, the same 26 as a $9.44 Carbon run. Our math puts Sol at about $3.84 a pass, and Astra at about $39.44.</p>
+      </details><!-- /UI:folds -->
+      <p class="updated">As of the Dec 5, 2026 update on <a href="https://frontier-cs.org/" rel="noopener">frontier-cs.org</a>. The data file that page loads is stamped December 6, 2026. Passes, mean cost, FCI and harness names come from that file. Cost per pass is our arithmetic. <a href="https://www.kaggle.com/benchmarks/frontiercs/frontiercs-2" rel="noopener">Kaggle's cost table</a> matches the priced rows.</p>
+      <div class="cta-row"><a class="btn btn-primary" href="#picker">Open the budget picker</a> <a class="btn" href="#board">Sort the board</a> <a class="btn" href="#caveats">Caveats</a></div>
+    </section>
+    <!-- UI:jump --><nav class="ui-jump" aria-label="On this page"><div class="ui-jump-in"><a href="#snapshot" class="ui-chip">The board in 4…</a><a href="#picker" class="ui-chip ui-chip-calc">🧮 Budget picker</a><a href="#board" class="ui-chip">Rank the board</a><a href="#method" class="ui-chip">What a pass takes</a><a href="#caveats" class="ui-chip">Before you quote a…</a><a href="#try" class="ui-chip">Try one</a><a href="#faq" class="ui-chip">FAQ</a></div><button type="button" class="ui-expand" hidden>Expand all</button></nav><!-- /UI:jump -->
+
+    <section class="panel ui-acc" id="snapshot">
+      <details class="ui-d" open><summary class="ui-sum"><h2>The board in 4 cards</h2><span class="ui-tags"></span><span class="ui-chev" aria-hidden="true"></span></summary>
+      <div class="ui-body">
+      <div class="facts">
+        <div class="fact win">
+          <div class="k"><span class="badge best">Top passes</span></div>
+          <p class="big">32/48</p>
+          <h3>GPT-6.2 Astra</h3>
+          <p>Codex CLI. Mean $26.29 a run. About $39.44 a pass, our math.</p>
+        </div>
+        <div class="fact win">
+          <div class="k"><span class="badge money">Same 26 passes</span></div>
+          <p class="big">$2.08</p>
+          <h3>ties a $9.44 run</h3>
+          <p>GPT-6.2 Sol and Gemini 4 Carbon both pass 26. Argon does too, at $7.73.</p>
+        </div>
+        <div class="fact">
+          <div class="k"><span class="badge">Our math</span></div>
+          <p class="big">~10x</p>
+          <h3>cheaper per pass</h3>
+          <p>Sol at $3.84 versus Astra at $39.44. Same formula for every row below.</p>
+        </div>
+        <div class="fact">
+          <div class="k"><span class="badge money">Cheapest pass</span></div>
+          <p class="big">$0.88</p>
+          <h3>DeepSeek V4.1 Flash</h3>
+          <p>$0.11 a run, 6 of 48. The cheap end of the board, not the top score.</p>
+        </div>
+      </div>
+      <p class="note">Cost per pass = mean cost per run x 48 / passes. We round each mean to the cent first, the way the board shows it, then multiply. Passes per $100 = 100 / that cost per pass.</p>
+    </div></details>
+    </section>
+
+    <section class="panel ui-acc" id="picker">
+      <details class="ui-d" open><summary class="ui-sum"><h2>Budget picker</h2><span class="ui-tags"><span class="ui-tag ui-tag-calc">Interactive</span></span><span class="ui-chev" aria-hidden="true"></span></summary>
+      <div class="ui-body">
+      <p class="sub">Per task, an agent fits when the mean run cost is at or under your number. Monthly, it fits when you can pay for at least one run. Passes are this agent's rate on the 48 tasks, capped at the passes it already has.</p>
+      <div class="tb-tabs" id="mode-tabs" role="group" aria-label="Budget type">
+        <button type="button" data-mode="task" aria-pressed="true">Per task</button>
+        <button type="button" data-mode="month" aria-pressed="false">Monthly</button>
+      </div>
+      <div class="budget-row">
+        <label for="budget">Budget in USD
+          <input id="budget" type="number" min="0" step="0.01" value="10" inputmode="decimal" />
+        </label>
+      </div>
+      <div class="tb-tabs" id="presets" role="group" aria-label="Example budgets">
+        <button type="button" data-preset="task" data-amt="3">$3 a task</button>
+        <button type="button" data-preset="task" data-amt="10">$10 a task</button>
+        <button type="button" data-preset="month" data-amt="100">$100 a month</button>
+      </div>
+      <div class="tb-tabs" id="harness-tabs" role="group" aria-label="Harness filter">
+        <button type="button" data-h="all" aria-pressed="true">All harnesses</button>
+        <button type="button" data-h="claude" aria-pressed="false">Claude Code</button>
+        <button type="button" data-h="codex" aria-pressed="false">Codex CLI</button>
+        <button type="button" data-h="anti" aria-pressed="false">Antigravity</button>
+        <button type="button" data-h="other" aria-pressed="false">Other</button>
+      </div>
+      <label class="checkline"><input id="add-review" type="checkbox" /> Add Antigravity safety-review cost (listed separately on the board, not inside the mean)</label>
+      <div id="pick-out" aria-live="polite"></div>
+      <ul class="pick-list" id="pick-list"></ul>
+      <p class="note" id="pick-note"></p>
+    </div></details>
+    </section>
+
+    <section class="panel ui-acc" id="board">
+      <details class="ui-d" open><summary class="ui-sum"><h2>Rank the board</h2><span class="ui-tags"><span class="ui-tag">Table</span></span><span class="ui-chev" aria-hidden="true"></span></summary>
+      <div class="ui-body">
+      <div class="tb-tabs board-tabs" role="group" aria-label="Sort by">
+        <button type="button" data-sort="passes" aria-pressed="true">Passes</button>
+        <button type="button" data-sort="cpp" aria-pressed="false">Cost per pass</button>
+      </div>
+      <div id="board-bars" class="tb-bars"></div>
+      <div class="legend"><span><i style="background:#10a37f"></i>Codex CLI</span><span><i style="background:#d97757"></i>Claude Code</span><span><i style="background:#4285f4"></i>Antigravity</span><span><i style="background:#9aa8bc"></i>Other</span></div>
+      <p class="note">Longer bar is the number you are sorting by. Cost per pass uses the model mean only. The safety-review dollars stay in their own column.</p>
+      <details class="tb-more"><summary>Show the full table</summary>
+        <div class="table-scroll" style="margin-top:12px">
+          <table class="ui-stack" id="board-table">
+            <thead><tr><th>Agent</th><th>Harness</th><th>Passes</th><th>Mean cost</th><th>Cost per pass</th><th>Passes per $100</th><th>FCI</th><th>Safety review</th></tr></thead>
+            <tbody id="board-body">
+              <tr><td data-label="Agent"><strong>GPT-6.2 Astra</strong></td><td data-label="Harness">Codex CLI</td><td data-label="Passes">32/48</td><td data-label="Mean cost">$26.29</td><td data-label="Cost per pass">$39.44</td><td data-label="Passes per $100">2.5</td><td data-label="FCI">62.2</td><td data-label="Safety review">none listed</td></tr>
+              <tr><td data-label="Agent"><strong>Claude Opus 5.5</strong></td><td data-label="Harness">Claude Code</td><td data-label="Passes">28/48</td><td data-label="Mean cost">$20.04</td><td data-label="Cost per pass">$34.35</td><td data-label="Passes per $100">2.9</td><td data-label="FCI">53.8</td><td data-label="Safety review">none listed</td></tr>
+              <tr><td data-label="Agent"><strong>Gemini 4 Neon</strong></td><td data-label="Harness">Antigravity</td><td data-label="Passes">27/48</td><td data-label="Mean cost">$26.21</td><td data-label="Cost per pass">$46.60</td><td data-label="Passes per $100">2.1</td><td data-label="FCI">57.2</td><td data-label="Safety review">$29.48</td></tr>
+              <tr><td data-label="Agent"><strong>GPT-6.2 Sol</strong></td><td data-label="Harness">Codex CLI</td><td data-label="Passes">26/48</td><td data-label="Mean cost">$2.08</td><td data-label="Cost per pass">$3.84</td><td data-label="Passes per $100">26.0</td><td data-label="FCI">53.4</td><td data-label="Safety review">none listed</td></tr>
+              <tr><td data-label="Agent"><strong>Gemini 4 Argon</strong></td><td data-label="Harness">Antigravity</td><td data-label="Passes">26/48</td><td data-label="Mean cost">$7.73</td><td data-label="Cost per pass">$14.27</td><td data-label="Passes per $100">7.0</td><td data-label="FCI">50.3</td><td data-label="Safety review">$11.82</td></tr>
+              <tr><td data-label="Agent"><strong>Gemini 4 Carbon</strong></td><td data-label="Harness">Antigravity</td><td data-label="Passes">26/48</td><td data-label="Mean cost">$9.44 est.</td><td data-label="Cost per pass">$17.43</td><td data-label="Passes per $100">5.7</td><td data-label="FCI">53.9</td><td data-label="Safety review">$30.37</td></tr>
+              <tr><td data-label="Agent"><strong>Claude Sonnet 5.5</strong></td><td data-label="Harness">Claude Code</td><td data-label="Passes">24/48</td><td data-label="Mean cost">$16.61 *</td><td data-label="Cost per pass">$33.22</td><td data-label="Passes per $100">3.0</td><td data-label="FCI">52.9</td><td data-label="Safety review">none listed</td></tr>
+              <tr><td data-label="Agent"><strong>MiniMax M4</strong></td><td data-label="Harness">Claude Code</td><td data-label="Passes">24/48</td><td data-label="Mean cost">not published</td><td data-label="Cost per pass">not published</td><td data-label="Passes per $100">n/a</td><td data-label="FCI">46.8</td><td data-label="Safety review">none listed</td></tr>
+              <tr><td data-label="Agent"><strong>Qwen4-max</strong></td><td data-label="Harness">Claude Code</td><td data-label="Passes">22/48</td><td data-label="Mean cost">$5.61</td><td data-label="Cost per pass">$12.24</td><td data-label="Passes per $100">8.2</td><td data-label="FCI">43.8</td><td data-label="Safety review">none listed</td></tr>
+              <tr><td data-label="Agent"><strong>GPT-6 Astra</strong></td><td data-label="Harness">Codex CLI</td><td data-label="Passes">22/48</td><td data-label="Mean cost">$17.48</td><td data-label="Cost per pass">$38.14</td><td data-label="Passes per $100">2.6</td><td data-label="FCI">51.3</td><td data-label="Safety review">none listed</td></tr>
+              <tr><td data-label="Agent"><strong>GPT-6.1 Terra</strong></td><td data-label="Harness">Codex CLI</td><td data-label="Passes">19/48</td><td data-label="Mean cost">$2.78</td><td data-label="Cost per pass">$7.02</td><td data-label="Passes per $100">14.2</td><td data-label="FCI">44.9</td><td data-label="Safety review">none listed</td></tr>
+              <tr><td data-label="Agent"><strong>GPT-6.1 Sol</strong></td><td data-label="Harness">Codex CLI</td><td data-label="Passes">18/48</td><td data-label="Mean cost">$3.15</td><td data-label="Cost per pass">$8.40</td><td data-label="Passes per $100">11.9</td><td data-label="FCI">44.1</td><td data-label="Safety review">none listed</td></tr>
+              <tr><td data-label="Agent"><strong>Gemini 4 Hydrogen</strong></td><td data-label="Harness">Antigravity</td><td data-label="Passes">18/48</td><td data-label="Mean cost">$7.56</td><td data-label="Cost per pass">$20.16</td><td data-label="Passes per $100">5.0</td><td data-label="FCI">46.9</td><td data-label="Safety review">$16.04</td></tr>
+              <tr><td data-label="Agent"><strong>Claude Fable 5.1</strong></td><td data-label="Harness">Claude Code</td><td data-label="Passes">17/48</td><td data-label="Mean cost">$26.51</td><td data-label="Cost per pass">$74.85</td><td data-label="Passes per $100">1.3</td><td data-label="FCI">40.2</td><td data-label="Safety review">none listed</td></tr>
+              <tr><td data-label="Agent"><strong>Step 5</strong></td><td data-label="Harness">Codex CLI</td><td data-label="Passes">12/48</td><td data-label="Mean cost">not published</td><td data-label="Cost per pass">not published</td><td data-label="Passes per $100">n/a</td><td data-label="FCI">33.4</td><td data-label="Safety review">none listed</td></tr>
+              <tr><td data-label="Agent"><strong>GLM 5.3</strong></td><td data-label="Harness">ZCode</td><td data-label="Passes">11/48</td><td data-label="Mean cost">$10.34</td><td data-label="Cost per pass">$45.12</td><td data-label="Passes per $100">2.2</td><td data-label="FCI">34.3</td><td data-label="Safety review">none listed</td></tr>
+              <tr><td data-label="Agent"><strong>Muse Wonder 1.0</strong></td><td data-label="Harness">Muse Code</td><td data-label="Passes">11/48</td><td data-label="Mean cost">$13.42</td><td data-label="Cost per pass">$58.56</td><td data-label="Passes per $100">1.7</td><td data-label="FCI">34.2</td><td data-label="Safety review">none listed</td></tr>
+              <tr><td data-label="Agent"><strong>Kimi K3.1 Pro</strong></td><td data-label="Harness">Kimi Code</td><td data-label="Passes">10/48</td><td data-label="Mean cost">$7.52</td><td data-label="Cost per pass">$36.10</td><td data-label="Passes per $100">2.8</td><td data-label="FCI">32.4</td><td data-label="Safety review">none listed</td></tr>
+              <tr><td data-label="Agent"><strong>Kimi K3</strong></td><td data-label="Harness">Kimi Code</td><td data-label="Passes">10/48</td><td data-label="Mean cost">$8.47</td><td data-label="Cost per pass">$40.66</td><td data-label="Passes per $100">2.5</td><td data-label="FCI">27.3</td><td data-label="Safety review">none listed</td></tr>
+              <tr><td data-label="Agent"><strong>DeepSeek V4.1 Flash 1017</strong></td><td data-label="Harness">DeepSeek Harness</td><td data-label="Passes">7/48</td><td data-label="Mean cost">$0.54</td><td data-label="Cost per pass">$3.70</td><td data-label="Passes per $100">27.0</td><td data-label="FCI">26.2</td><td data-label="Safety review">none listed</td></tr>
+              <tr><td data-label="Agent"><strong>DeepSeek V4.1 Flash</strong></td><td data-label="Harness">DeepSeek Harness</td><td data-label="Passes">6/48</td><td data-label="Mean cost">$0.11</td><td data-label="Cost per pass">$0.88</td><td data-label="Passes per $100">113.6</td><td data-label="FCI">28.2</td><td data-label="Safety review">none listed</td></tr>
+              <tr><td data-label="Agent"><strong>GLM 5.3 Flash</strong></td><td data-label="Harness">ZCode</td><td data-label="Passes">6/48</td><td data-label="Mean cost">$1.38</td><td data-label="Cost per pass">$11.04</td><td data-label="Passes per $100">9.1</td><td data-label="FCI">25.5</td><td data-label="Safety review">none listed</td></tr>
+              <tr><td data-label="Agent"><strong>Muse Spark 1.3</strong></td><td data-label="Harness">Muse Code</td><td data-label="Passes">6/48</td><td data-label="Mean cost">$8.58</td><td data-label="Cost per pass">$68.64</td><td data-label="Passes per $100">1.5</td><td data-label="FCI">22.2</td><td data-label="Safety review">none listed</td></tr>
+              <tr><td data-label="Agent"><strong>Qwen 3.8 Max</strong></td><td data-label="Harness">Qwen Code</td><td data-label="Passes">5/48</td><td data-label="Mean cost">$7.46</td><td data-label="Cost per pass">$71.62</td><td data-label="Passes per $100">1.4</td><td data-label="FCI">23.9</td><td data-label="Safety review">none listed</td></tr>
+              <tr><td data-label="Agent"><strong>Step 5 Preview</strong></td><td data-label="Harness">Step Code</td><td data-label="Passes">5/48</td><td data-label="Mean cost">$8.08</td><td data-label="Cost per pass">$77.57</td><td data-label="Passes per $100">1.3</td><td data-label="FCI">12.2</td><td data-label="Safety review">none listed</td></tr>
+              <tr><td data-label="Agent"><strong>MiniMax-M3.1-Flash</strong></td><td data-label="Harness">Claude Code</td><td data-label="Passes">4/48</td><td data-label="Mean cost">$1.02</td><td data-label="Cost per pass">$12.24</td><td data-label="Passes per $100">8.2</td><td data-label="FCI">3.5</td><td data-label="Safety review">none listed</td></tr>
+              <tr><td data-label="Agent"><strong>Inkling 2 Small</strong></td><td data-label="Harness">Pi</td><td data-label="Passes">4/48</td><td data-label="Mean cost">$1.29</td><td data-label="Cost per pass">$15.48</td><td data-label="Passes per $100">6.5</td><td data-label="FCI">17.1</td><td data-label="Safety review">none listed</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <p class="note">est. = Carbon's mean is an Argon-price estimate. * = Sonnet 5.5's cost entry in the data file is $16.61 with a second number of 39, not 48. The chart still shows $16.61. We use $16.61. What 39 counts is not explained on the public page.</p>
+    </div></details>
+    </section>
+
+    <section class="panel ui-acc" id="method">
+      <details class="ui-d"><summary class="ui-sum"><h2>What a pass takes</h2><span class="ui-tags"></span><span class="ui-chev" aria-hidden="true"></span></summary>
+      <div class="ui-body">
+      <ul>
+        <li><strong>48 tasks, 13 domains.</strong> Each one starts from a paper's own repo with the key contribution deleted. The authors' code is the bar.</li>
+        <li><strong>One 5-hour try.</strong> The agent sees dev-set scores, then picks one final submission. Only that submission is scored on the hidden workloads.</li>
+        <li><strong>Every metric, every hidden workload.</strong> A higher average is not a pass. On KV Compaction, Opus 5.5 leads the score and still fails two accuracy checks.</li>
+        <li><strong>FCI is the site's other score.</strong> It puts models and tasks on one scale. Kimi K2.7 anchors it at 5 and is not on the leaderboard. Whiskers are 90% intervals.</li>
+      </ul>
+      <p class="note">Sources: <a href="https://frontier-cs.org/" rel="noopener">frontier-cs.org</a>, the <a href="https://arxiv.org/html/2610.29932v1" rel="noopener">arXiv paper</a>, and the <a href="https://bair.berkeley.edu/blog/2026/12/02/fcs2/" rel="noopener">Dec 2 Berkeley post</a>. A full Opus 5.5 evaluation is about $1,000 in API fees, $300 in GPU time and $100 in CPU time, from the site's own FAQ. The $20.04 mean is the model bill (about $962 across 48 runs), not the GPU and CPU.</p>
+    </div></details>
+    </section>
+
+    <section class="panel ui-acc" id="caveats">
+      <details class="ui-d"><summary class="ui-sum"><h2>Before you quote a number</h2><span class="ui-tags"></span><span class="ui-chev" aria-hidden="true"></span></summary>
+      <div class="ui-body">
+      <ul>
+        <li><strong>One run per task.</strong> Pass rate has no error bars. FCI does: 90% intervals, and the top cluster overlaps. Astra 62.2 (52.7 to 73.5), Neon 57.2 (48.9 to 67.6), Carbon 53.9 (42.6 to 66.5), Opus 53.8 (44.5 to 64.3), Sol 53.4 (42.9 to 65.8), Sonnet 52.9 (41.5 to 67.5).</li>
+        <li><strong>The harness is part of the score.</strong> Codex CLI, Claude Code, Antigravity, and a long tail (ZCode, Muse Code, Kimi Code, DeepSeek, Pi, Step Code). Same model in another harness can move. <a href="../claude-code-vs-codex/">Claude Code vs Codex</a> and <a href="../copilot-cli-vs-claude-code-vs-codex-cli/">the harness test</a>.</li>
+        <li><strong>Refusals and cutoffs, from the site notes.</strong> Argon retries refused requests; Structured LWE ran out of retries, and CREST kept a refused summary cut short. Opus 5.5 on Progent, and Fable 5.1 on MuJoCo Playground, switched the rest of the run to Claude Opus 4.8 after a refusal. Neon: 22 tasks were cut short on Antigravity (2 hung commands, 20 hit 5 hours, about an hour of that on the CLI safety review). Those 22 show Neon's run on Pi.</li>
+        <li><strong>Carbon's $9.44 is an estimate</strong> at Argon prices. Carbon has no public price. The site says so.</li>
+        <li><strong>Safety review is extra</strong> on Antigravity, and it is not inside the mean: Neon $29.48, Carbon $30.37, Hydrogen $16.04, Argon $11.82. The checkbox above adds it.</li>
+        <li><strong>Sonnet's second cost number is 39.</strong> Every other priced model has 48 there. Unconfirmed what 39 means. We still use the published $16.61 mean.</li>
+        <li><strong>No published cost:</strong> MiniMax M4 (24 of 48, Claude Code, FCI 46.8) and Step 5 (12 of 48, Codex CLI, FCI 33.4). They are on the live board and missing from the Kaggle cost table. Kaggle's header still says November 21, 2026.</li>
+        <li><strong>The Dec 2 post is the earlier board.</strong> Opus led at 28 of 48, before GPT-6.2. Pass counts for models that were already listed still match (Opus 28, Carbon 26, Argon 26, Sonnet 24, GPT-6 Astra 22). The FCI numbers in that post do not, so this page uses the live file.</li>
+        <li><strong>This is research reimplementation.</strong> It asks an agent to beat a paper's code. Everyday app work is a different job. For a coding-task board, see <a href="../terminal-bench-4-1-cost-per-point/">Terminal-Bench 4.1 cost per point</a>.</li>
+      </ul>
+    </div></details>
+    </section>
+    <!-- PRERENDER:try -->
+    <section class="panel try" id="try">
+      <h2>Ready to try one?</h2>
+      <p class="sub">Every tool here can be cancelled monthly, so the fastest way to decide is a real task on each.</p>
+      <div class="try-grid">
+        <div class="try-item">
+          <h3>OpenAI Codex</h3>
+          <p class="meta"><strong>Start on:</strong> Plus $20. Most developers: Codex in the CLI, IDE extension, web and iOS, plus cloud tasks and automatic code review.</p>
+          <div class="cta-row">
+            <a href="https://developers.openai.com/codex" rel="noopener" class="btn btn-primary" data-link="codex">Try OpenAI Codex free &rarr;</a>
+            <a class="btn" href="../ai-coding-tool-pricing/#plans-codex">All OpenAI Codex plans</a>
+          </div>
+        </div>
+        <div class="try-item">
+          <h3>Claude Code</h3>
+          <p class="meta"><strong>Start on:</strong> Pro $20. Start here. Includes Claude Code with usage limits; $17/mo if you pay $200 for the year.</p>
+          <div class="cta-row">
+            <a href="https://claude.com/product/claude-code" rel="noopener" class="btn btn-primary" data-link="claude-code">Get Claude Code &rarr;</a>
+            <a class="btn" href="../ai-coding-tool-pricing/#plans-claude-code">All Claude Code plans</a>
+          </div>
+        </div>
+        <div class="try-item">
+          <h3>Google Antigravity</h3>
+          <p class="meta"><strong>Start on:</strong> Google AI Pro $19.99. Most individuals: quota refreshes every five hours up to a weekly limit, with Gemini 4 Neon, Carbon and Hydrogen plus Claude Opus/Sonnet 5.5. Claude 5.5 needs a paid plan, not the free trial; Neon and Carbon work on paid Pro or a trial from an eligible premium device. Gemini 4 Argon leaves on Nov 30, 2026.</p>
+          <div class="cta-row">
+            <a href="https://antigravity.google" rel="noopener" class="btn btn-primary" data-link="antigravity">Try Google Antigravity free &rarr;</a>
+            <a class="btn" href="../ai-coding-tool-pricing/#plans-antigravity">All Google Antigravity plans</a>
+          </div>
+        </div></div>
+      
+    </section>
+    <!-- /PRERENDER:try -->
+
+    <section class="panel ui-acc" id="faq">
+      <details class="ui-d" open><summary class="ui-sum"><h2>FAQ</h2><span class="ui-tags"><span class="ui-tag">5 questions</span></span><span class="ui-chev" aria-hidden="true"></span></summary>
+      <div class="ui-body">
+      
+      <details class="ui-faq"><summary><h3>Which agent passes the most FrontierCS 2 tasks?</h3></summary><div class="ui-faq-a">
+      <p>GPT-6.2 Astra in Codex CLI, 32 of 48, at a mean $26.29 a run. Opus 5.5 is next at 28. On FCI, Neon (57.2) sits above Opus (53.8). The 90% intervals overlap, so that order is soft.</p>
+      </div></details>
+      <details class="ui-faq"><summary><h3>Which agent is cheapest per passed task?</h3></summary><div class="ui-faq-a">
+      <p>DeepSeek V4.1 Flash, about $0.88 a pass, from $0.11 a run and 6 passes. If you want a high pass count, GPT-6.2 Sol is about $3.84 a pass at 26 of 48. Both numbers are our arithmetic.</p>
+      </div></details>
+      <details class="ui-faq"><summary><h3>What does a pass require?</h3></summary><div class="ui-faq-a">
+      <p>One 5-hour attempt. The final submission has to beat the authors' code on every metric of the hidden workloads. A better average with one miss is still a fail.</p>
+      </div></details>
+      <details class="ui-faq"><summary><h3>Why is Carbon's cost an estimate?</h3></summary><div class="ui-faq-a">
+      <p>frontier-cs.org says Gemini 4 Carbon has no public price, and the run cost is estimated at Gemini 4 Argon prices. The mean on the board is $9.44.</p>
+      </div></details>
+      <details class="ui-faq"><summary><h3>Does this measure everyday coding?</h3></summary><div class="ui-faq-a">
+      <p>It measures research reimplementation. Everyday app work is a different job. <a href="../terminal-bench-4-1-cost-per-point/">Terminal-Bench 4.1</a> is the closer coding-agent board. <a href="../coding-agents-try-again-benchmark/">Letting agents retry</a> is a different test again: FrontierCS 2 allows one attempt.</p></div></details>
+    </div></details>
+    </section>
+    <!-- PRERENDER:stack -->
+    <section class="panel stack" id="ship">
+      <h2>Ship your app: the rest of the stack</h2>
+      <p class="sub">Picked your AI coding tool? These are the usual next costs. Free tiers first, and prices checked Oct 20, 2026 on each vendor's pricing page.</p>
+      <div class="stack-grid">
+        <div class="stack-group">
+          <h3>Code review</h3>
+          <p class="meta">AI writes code fast; something should read it before it ships.</p>
+          <ul class="stack-list"><li><a href="https://www.coderabbit.ai" rel="noopener" data-link="coderabbit"><strong>CodeRabbit</strong></a><span>AI review on every pull request, in GitHub or GitLab</span><small>Free for public repos; Essentials $24/user/mo billed annually ($30 monthly)</small></li></ul>
+          <p class="meta tiny">Already paying for Copilot or Codex Plus? Both include AI pull request review, so try that first.</p>
+        </div>
+        <div class="stack-group">
+          <h3>Hosting</h3>
+          <p class="meta">Where your app lives once it works on your machine.</p>
+          <ul class="stack-list"><li><a href="https://vercel.com" rel="noopener" data-link="vercel"><strong>Vercel</strong></a><span>Next.js and front-end apps</span><small>Hobby free (personal, non-commercial); Pro $20/mo per developer seat</small></li><li><a href="https://join.netlify.com/sfop8nkiwjbv" rel="sponsored nofollow noopener" data-link="netlify"><strong>Netlify</strong> <span class="tag ref">referral</span></a><span>Static sites and front ends, unlimited Pro members</span><small>Free; Personal $9/mo; Pro $20/mo with unlimited members</small></li><li><a href="https://railway.com" rel="noopener" data-link="railway"><strong>Railway</strong></a><span>Back ends, workers and databases with no server setup</span><small>Free trial $5 credit; Hobby $5/mo incl. $5 usage; Pro $20/mo</small></li><li><a href="https://render.com" rel="noopener" data-link="render"><strong>Render</strong></a><span>Heroku-style web services, cron jobs and Postgres</span><small>Hobby $0 + compute; Pro $25/mo + compute</small></li></ul>
+          
+        </div>
+        <div class="stack-group">
+          <h3>Database and auth</h3>
+          <p class="meta">Most AI-built apps need a Postgres database and logins.</p>
+          <ul class="stack-list"><li><a href="https://supabase.com" rel="noopener" data-link="supabase"><strong>Supabase</strong></a><span>Postgres + auth + storage in one; Lovable and Bolt connect to it</span><small>Free (2 projects, pause after 1 week idle); Pro from $25/mo</small></li><li><a href="https://neon.com" rel="noopener" data-link="neon"><strong>Neon</strong></a><span>Serverless Postgres with branching, pay for what you use</span><small>Free (100 projects); paid plans usage-based</small></li></ul>
+          
+        </div>
+        <div class="stack-group">
+          <h3>Domain name</h3>
+          <p class="meta">A real domain for your app.</p>
+          <ul class="stack-list"><li><a href="https://www.cloudflare.com/products/registrar/" rel="noopener" data-link="cloudflare"><strong>Cloudflare Registrar</strong></a><span>Domains at cost with no markup</span><small>Wholesale price per TLD</small></li><li><a href="https://porkbun.com" rel="noopener" data-link="porkbun"><strong>Porkbun</strong></a><span>Cheap domains with free WHOIS privacy</span><small>Varies by TLD</small></li><li><a href="https://www.namecheap.com" rel="noopener" data-link="namecheap"><strong>Namecheap</strong></a><span>Popular registrar with hosting and email add-ons</span><small>Varies by TLD</small></li></ul>
+          
+        </div></div>
+      <p class="meta tiny aff-note">Referral link: we may earn a commission at no extra cost to you. It never changes our picks.</p>
+    </section>
+    <!-- /PRERENDER:stack -->
+
+    <section class="panel ui-acc" id="related">
+      <details class="ui-d"><summary class="ui-sum"><h2>Related guides</h2><span class="ui-tags"></span><span class="ui-chev" aria-hidden="true"></span></summary>
+      <div class="ui-body">
+      <ul class="related">
+        <li><a href="../gpt-6-2-astra-vs-sol/">GPT-6.2 Astra vs Sol<small>Sol is the default on price</small></a></li>
+        <li><a href="../terminal-bench-4-1-cost-per-point/">Terminal-Bench 4.1: cost per point<small>A coding-agent board, not papers</small></a></li>
+        <li><a href="../claude-code-vs-codex/">Claude Code vs Codex<small>Same $20 start, different models</small></a></li>
+        <li><a href="../gemini-4-carbon-vs-hydrogen/">Gemini 4 Carbon vs Hydrogen<small>Where each one is worth it</small></a></li>
+        <li><a href="../coding-agents-try-again-benchmark/">Let agents try again<small>Rankings can flip by try 5</small></a></li>
+      </ul>
+    </div></details>
+    </section>
+
+    <aside class="sponsor" id="sponsor" aria-label="Sponsor slot">
+      <strong>Sponsor slot</strong> <span class="meta">(Sponsored placements are labeled and never affect rankings or verdicts)</span><br />
+      Reach developers comparing coding agents on cost and score.
+      <div style="margin-top:10px" class="meta">Founding sponsor rates available now. Email <a href="mailto:sponsors@codetoolpicker.com?subject=CodeToolPicker%20sponsorship">sponsors@codetoolpicker.com</a> &middot; <a href="../advertise/">See packages</a></div>
+    </aside>
+
+    <section class="panel ui-acc" id="disclosure">
+      <details class="ui-d"><summary class="ui-sum"><h2>Editorial disclosure</h2><span class="ui-tags"></span><span class="ui-chev" aria-hidden="true"></span></summary>
+      <div class="ui-body">
+      <p><strong>Rankings are not for sale.</strong> Sponsored placements and affiliate links are always labeled, and they never change our recommendations, quiz results, prices, or comparison data. <strong>Links marked "referral" are affiliate links (Netlify):</strong> if you buy through them, we may earn a commission at no extra cost to you. Every other link is a plain link that pays us nothing, and pricing source links are never affiliate links. <a href="../advertise/#policy">Editorial policy</a>.</p>
+    </div></details>
+    </section>
+    </article>
+
+    <footer>
+      <p><a href="../">Back to the AI Coding Tool Picker</a> · <a href="../ai-coding-tool-pricing/">Pricing and plans calculator</a></p>
+      <p>More guides: <a href="../gpt-6-2-astra-vs-sol/">Astra vs Sol</a> · <a href="../terminal-bench-4-1-cost-per-point/">Terminal-Bench 4.1</a> · <a href="../claude-code-vs-codex/">Claude Code vs Codex</a> · <a href="../gemini-4-carbon-vs-hydrogen/">Carbon vs Hydrogen</a></p>
+      <p>Not affiliated with FrontierCS, UC Berkeley, Princeton, OpenAI, Anthropic, Google, or Kaggle.</p>
+      <p>Contact, sponsorships, and corrections: <a href="mailto:sponsors@codetoolpicker.com">sponsors@codetoolpicker.com</a> · <a href="../advertise/">Advertise with us</a></p>
+      <p class="meta" id="analytics-note">We use GoatCounter, a privacy-friendly counter with no cookies, to count visits.</p>
+    </footer>
+  </div>
+  <script src="../data.js"></script>
+  <script>
+    (function () {
+      // frontier-cs.org data file, UPDATED December 6, 2026. Means rounded to the cent.
+      // [name, group, harness, passes, mean or null, safety-review extra, fci, flag]
+      var D = [
+        ["GPT-6.2 Astra", "codex", "Codex CLI", 32, 26.29, 0, 62.2, ""],
+        ["Claude Opus 5.5", "claude", "Claude Code", 28, 20.04, 0, 53.8, ""],
+        ["Gemini 4 Neon", "anti", "Antigravity", 27, 26.21, 29.48, 57.2, ""],
+        ["GPT-6.2 Sol", "codex", "Codex CLI", 26, 2.08, 0, 53.4, ""],
+        ["Gemini 4 Argon", "anti", "Antigravity", 26, 7.73, 11.82, 50.3, ""],
+        ["Gemini 4 Carbon", "anti", "Antigravity", 26, 9.44, 30.37, 53.9, "est"],
+        ["Claude Sonnet 5.5", "claude", "Claude Code", 24, 16.61, 0, 52.9, "partial"],
+        ["MiniMax M4", "claude", "Claude Code", 24, null, 0, 46.8, "nocost"],
+        ["Qwen4-max", "claude", "Claude Code", 22, 5.61, 0, 43.8, ""],
+        ["GPT-6 Astra", "codex", "Codex CLI", 22, 17.48, 0, 51.3, ""],
+        ["GPT-6.1 Terra", "codex", "Codex CLI", 19, 2.78, 0, 44.9, ""],
+        ["GPT-6.1 Sol", "codex", "Codex CLI", 18, 3.15, 0, 44.1, ""],
+        ["Gemini 4 Hydrogen", "anti", "Antigravity", 18, 7.56, 16.04, 46.9, ""],
+        ["Claude Fable 5.1", "claude", "Claude Code", 17, 26.51, 0, 40.2, ""],
+        ["Step 5", "codex", "Codex CLI", 12, null, 0, 33.4, "nocost"],
+        ["GLM 5.3", "other", "ZCode", 11, 10.34, 0, 34.3, ""],
+        ["Muse Wonder 1.0", "other", "Muse Code", 11, 13.42, 0, 34.2, ""],
+        ["Kimi K3.1 Pro", "other", "Kimi Code", 10, 7.52, 0, 32.4, ""],
+        ["Kimi K3", "other", "Kimi Code", 10, 8.47, 0, 27.3, ""],
+        ["DeepSeek V4.1 Flash 1017", "other", "DeepSeek Harness", 7, 0.54, 0, 26.2, ""],
+        ["DeepSeek V4.1 Flash", "other", "DeepSeek Harness", 6, 0.11, 0, 28.2, ""],
+        ["GLM 5.3 Flash", "other", "ZCode", 6, 1.38, 0, 25.5, ""],
+        ["Muse Spark 1.3", "other", "Muse Code", 6, 8.58, 0, 22.2, ""],
+        ["Qwen 3.8 Max", "other", "Qwen Code", 5, 7.46, 0, 23.9, ""],
+        ["Step 5 Preview", "other", "Step Code", 5, 8.08, 0, 12.2, ""],
+        ["MiniMax-M3.1-Flash", "claude", "Claude Code", 4, 1.02, 0, 3.5, ""],
+        ["Inkling 2 Small", "other", "Pi", 4, 1.29, 0, 17.1, ""]
+      ];
+      var COL = { codex: "#10a37f", claude: "#d97757", anti: "#4285f4", other: "#9aa8bc" };
+      var mode = "task", harness = "all", sort = "passes";
+      function g(id) { return document.getElementById(id); }
+      function rows() {
+        return D.map(function (r) {
+          return { n: r[0], group: r[1], h: r[2], passes: r[3], mean: r[4], review: r[5], fci: r[6], flag: r[7] };
+        });
+      }
+      function usd(n) {
+        if (n == null || isNaN(n)) return "not published";
+        var neg = n < 0, v = Math.abs(n), parts = v.toFixed(2).split(".");
+        parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+        return (neg ? "-$" : "$") + parts.join(".");
+      }
+      function withReview() { return g("add-review").checked; }
+      function costOf(r) {
+        if (r.mean == null) return null;
+        return r.mean + (withReview() ? r.review : 0);
+      }
+      function cpp(r) {
+        var c = costOf(r);
+        return c == null ? null : c * 48 / r.passes;
+      }
+      function p100(r) {
+        var p = cpp(r);
+        return p == null ? null : 100 / p;
+      }
+      function meanText(r) {
+        if (r.mean == null) return "not published";
+        var s = usd(r.mean);
+        if (r.flag === "est") s += " est.";
+        if (r.flag === "partial") s += " *";
+        return s;
+      }
+      function reviewText(r) { return r.review ? usd(r.review) : "none listed"; }
+      function num(n) { return (Math.round(n * 10) / 10).toFixed(1); }
+      function pool() {
+        return rows().filter(function (r) { return harness === "all" || r.group === harness; });
+      }
+      function budget() {
+        var n = parseFloat(g("budget").value);
+        return isNaN(n) ? null : n;
+      }
+      function bought(r, b) {
+        var c = costOf(r);
+        if (c == null || b == null || b < c) return null;
+        var full = c * 48;
+        if (b >= full) return { exp: r.passes, full: true, left: b - full };
+        return { exp: Math.min(r.passes, b / c * (r.passes / 48)), full: false, left: 0 };
+      }
+      function fit(r, b) {
+        var c = costOf(r);
+        if (c == null || b == null) return false;
+        return mode === "task" ? c <= b : b >= c;
+      }
+      function card(k, big, title, text, warn) {
+        return '<div class="fact' + (warn ? " warn" : " win") + '"><div class="k">' + k + '</div><p class="big">' + big + '</p><h3>' + title + '</h3><p>' + text + '</p></div>';
+      }
+      function runPicker() {
+        var b = budget();
+        var list = pool();
+        var priced = list.filter(function (r) { return r.mean != null; });
+        var missing = list.filter(function (r) { return r.mean == null; });
+        var out = g("pick-out"), ul = g("pick-list"), note = g("pick-note");
+        if (b == null || b < 0) {
+          out.innerHTML = '<p>Enter a dollar amount.</p>';
+          ul.innerHTML = "";
+          note.textContent = "";
+          return;
+        }
+        var hits = priced.filter(function (r) { return fit(r, b); });
+        if (mode === "task") {
+          hits.sort(function (a, c) { return c.passes - a.passes || costOf(a) - costOf(c); });
+        } else {
+          hits.sort(function (a, c) { return bought(c, b).exp - bought(a, b).exp || costOf(a) - costOf(c); });
+        }
+        var bestRate = hits.slice().sort(function (a, c) { return p100(c) - p100(a) || c.passes - a.passes; })[0];
+        var top = hits[0];
+        var html = '<div class="facts">';
+        if (!top) {
+          html += card("Most passes", "None", "Nothing fits", "Raise the budget, or switch harness.", true);
+          html += card("Passes per $100", "None", "Nothing fits", "The rate needs a run you can pay for.", true);
+        } else if (mode === "task") {
+          var ties = hits.filter(function (r) { return r.passes === top.passes && r !== top; });
+          html += card("Most passes at " + usd(b), top.passes + "/48", top.n, top.h + ", " + usd(costOf(top)) + " a run, " + usd(cpp(top)) + " a pass." + (ties.length ? " Also at " + top.passes + ": " + ties.map(function (r) { return r.n + " " + usd(costOf(r)); }).join(", ") + "." : ""));
+          html += card("Passes per $100", num(p100(bestRate)), bestRate.n, usd(cpp(bestRate)) + " a pass, from " + bestRate.passes + " passes at " + usd(costOf(bestRate)) + " a run.");
+        } else {
+          var got = bought(top, b);
+          html += card("Passes this month buys", num(got.exp).replace(/\.0$/, ""), top.n, got.full ? "Full 48-task set is " + usd(costOf(top) * 48) + (got.left >= 0.01 ? ", about " + usd(got.left) + " left." : ".") : "At this agent's rate, from " + usd(b) + " at " + usd(costOf(top)) + " a run. Capped at " + top.passes + " passes.");
+          html += card("Passes per $100", num(p100(bestRate)), bestRate.n, usd(cpp(bestRate)) + " a pass. The rate, not a promise you will clear every task.");
+        }
+        html += card("Agents that fit", String(hits.length), "of " + priced.length + " with a price", (withReview() ? "Safety-review dollars are included for Antigravity." : "Model mean only. Safety review is off."), hits.length === 0);
+        out.innerHTML = html + "</div>";
+        var show = hits.slice(0, 8);
+        ul.innerHTML = show.map(function (r) {
+          var right;
+          if (mode === "task") right = r.passes + "/48 · " + usd(costOf(r)) + " a run · " + usd(cpp(r)) + " a pass · " + num(p100(r)) + " per $100";
+          else {
+            var got2 = bought(r, b);
+            right = "about " + num(got2.exp).replace(/\.0$/, "") + " passes · " + (got2.full ? "full set " + usd(costOf(r) * 48) : usd(costOf(r)) + " a run") + " · " + num(p100(r)) + " per $100";
+          }
+          return "<li><strong>" + r.n + "</strong><span>" + right + "</span></li>";
+        }).join("") + (hits.length > 8 ? "<li><strong>Plus " + (hits.length - 8) + " more</strong><span>inside this budget</span></li>" : "");
+        var bits = [];
+        if (missing.length) bits.push("No published cost, so left out: " + missing.map(function (r) { return r.n + " (" + r.passes + "/48)"; }).join(", ") + ".");
+        bits.push("Passes per $100 = 100 / (mean x 48 / passes). Our arithmetic.");
+        note.textContent = bits.join(" ");
+      }
+      function renderBoard() {
+        var list = rows().slice();
+        if (sort === "cpp") {
+          list.sort(function (a, b) {
+            var ap = a.mean == null ? Infinity : a.mean * 48 / a.passes;
+            var bp = b.mean == null ? Infinity : b.mean * 48 / b.passes;
+            return ap - bp || b.passes - a.passes;
+          });
+        } else {
+          list.sort(function (a, b) { return b.passes - a.passes || (a.mean == null ? 1 : 0) - (b.mean == null ? 1 : 0) || (a.mean || 0) - (b.mean || 0); });
+        }
+        var metric = list.map(function (r) {
+          if (sort === "cpp") return r.mean == null ? null : r.mean * 48 / r.passes;
+          return r.passes;
+        });
+        var maxV = 0;
+        metric.forEach(function (v) { if (v != null && v > maxV) maxV = v; });
+        g("board-bars").innerHTML = list.map(function (r, i) {
+          var v = metric[i];
+          var w = v == null || !maxV ? 0 : Math.max(2, 100 * v / maxV);
+          var label = sort === "cpp" ? (v == null ? "not published" : usd(v)) : (r.passes + "/48");
+          return '<div class="tb-row"><div class="nm"><strong>' + r.n + '</strong><small>' + r.h + '</small></div><div class="tb-track"><span style="width:' + w + '%;background:' + COL[r.group] + '"></span></div><div class="tb-val">' + label + '</div></div>';
+        }).join("");
+        g("board-body").innerHTML = list.map(function (r) {
+          var p = r.mean == null ? null : r.mean * 48 / r.passes;
+          var per = p == null ? "n/a" : (100 / p).toFixed(1);
+          return "<tr><td data-label=\"Agent\"><strong>" + r.n + "</strong></td><td data-label=\"Harness\">" + r.h + "</td><td data-label=\"Passes\">" + r.passes + "/48</td><td data-label=\"Mean cost\">" + meanText(r) + "</td><td data-label=\"Cost per pass\">" + (p == null ? "not published" : usd(p)) + "</td><td data-label=\"Passes per $100\">" + per + "</td><td data-label=\"FCI\">" + r.fci.toFixed(1) + "</td><td data-label=\"Safety review\">" + reviewText(r) + "</td></tr>";
+        }).join("");
+        document.querySelectorAll(".board-tabs button").forEach(function (bt) {
+          bt.setAttribute("aria-pressed", bt.getAttribute("data-sort") === sort ? "true" : "false");
+        });
+      }
+      function setPressed(box, attr, val) {
+        box.querySelectorAll("button").forEach(function (bt) {
+          var on = bt.getAttribute(attr) === val;
+          bt.setAttribute("aria-pressed", on ? "true" : "false");
+        });
+      }
+      g("mode-tabs").addEventListener("click", function (e) {
+        var bt = e.target.closest("button");
+        if (!bt) return;
+        mode = bt.getAttribute("data-mode");
+        setPressed(g("mode-tabs"), "data-mode", mode);
+        runPicker();
+      });
+      g("harness-tabs").addEventListener("click", function (e) {
+        var bt = e.target.closest("button");
+        if (!bt) return;
+        harness = bt.getAttribute("data-h");
+        setPressed(g("harness-tabs"), "data-h", harness);
+        runPicker();
+      });
+      g("presets").addEventListener("click", function (e) {
+        var bt = e.target.closest("button");
+        if (!bt) return;
+        mode = bt.getAttribute("data-preset");
+        g("budget").value = bt.getAttribute("data-amt");
+        setPressed(g("mode-tabs"), "data-mode", mode);
+        runPicker();
+      });
+      g("budget").addEventListener("input", runPicker);
+      g("add-review").addEventListener("change", runPicker);
+      document.querySelectorAll(".board-tabs button").forEach(function (bt) {
+        bt.addEventListener("click", function () { sort = bt.getAttribute("data-sort"); renderBoard(); });
+      });
+      runPicker();
+      renderBoard();
+    })();
+  </script>
+  <script src="../ui.js" defer></script>
+  <script data-goatcounter="https://codetoolpicker.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
