@@ -7,6 +7,7 @@
 //   stats   3 or 4 [big value, small label] pairs. Only numbers that are on the page.
 // Every fact must already be on the page. No em dashes.
 module.exports = {
+  "ai-agents-quantum-vulnerable-crypto": { win: "Add one rule", verdict: "Agents default to classical crypto. One line about data lifetime flips most runs to post-quantum.", stats: [["67%", "classical-only picks"], ["30%", "stripped PQ defaults"], ["90%", "PQ with retention context"], ["95%", "AWS TLS policies classical-only"]] },
   "coderabbit-per-review-pricing": { win: "Low-volume teams", verdict: "Under 24 reviews per dev a month, per-review beats old seats. Re-reviews count, so heavy teams pay more.", stats: [["$1", "per review, Essentials"], ["$3", "per review, Advanced"], ["24", "reviews per dev, break-even (our math)"], ["5", "auto re-reviews before pause"]] },
   "copilot-fusion-max-cost-per-task": { win: "Copilot Fusion Max", verdict: "Top score at a third of Opus 5.5's cost, but it only wins on long terminal tasks.", stats: [["$4.13", "per task, list price"], ["60", "index score, #1 of 17"], ["30 min", "per task"], ["30% off", "through Dec 31"]] },
   "frontiercs-2-beat-the-paper-authors": { win: "Astra passes, Sol is cheaper", verdict: "Astra passes 32 of 48. Sol passes 26 for $2.08 a run, about $3.84 a pass.", stats: [["32/48", "top passes, GPT-6.2 Astra"], ["$2.08", "Sol run, same 26 as Carbon"], ["$3.84", "our math, Sol per pass"], ["~10x", "Sol vs Astra per pass"]] },

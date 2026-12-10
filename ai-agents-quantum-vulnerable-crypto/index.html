@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name='impact-site-verification' value='83f48c6a-f7b9-45b3-8866-03f8600f0734'>
+  <title>Agents Pick Quantum-Weak Crypto 67%</title>
+  <meta name="description" content="Checked Dec 10, 2026. OX Security: Claude Code used only classical crypto in 43 of 64 encryption runs (67%). Say the data lives for years and 18 of 20 runs (90%) go post-quantum." />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://codetoolpicker.com/ai-agents-quantum-vulnerable-crypto/" />
+  <meta property="og:title" content="Agents Pick Quantum-Weak Crypto 67%" />
+  <meta property="og:description" content="67% classical-only. Tell it the data lives for years: 90% go post-quantum. TLS hardening dropped PQ defaults in 30% of runs." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://codetoolpicker.com/ai-agents-quantum-vulnerable-crypto/" />
+  <meta property="og:site_name" content="CodeToolPicker" />
+  <meta property="og:image" content="https://codetoolpicker.com/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@codetoolpicker" />
+  <meta name="twitter:title" content="Agents Pick Quantum-Weak Crypto 67%" />
+  <meta name="twitter:description" content="67% classical-only. One line about data lifetime: 90% go post-quantum." />
+  <meta name="twitter:image" content="https://codetoolpicker.com/og.png" />
+  <link rel="icon" href="/favicon-48x48.png" sizes="48x48" type="image/png" />
+  <link rel="icon" href="/favicon-96x96.png" sizes="96x96" type="image/png" />
+  <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <meta name="theme-color" content="#0b0f14" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../ui.css" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "CodeToolPicker", "item": "https://codetoolpicker.com/"}, {"@type": "ListItem", "position": 2, "name": "Guides", "item": "https://codetoolpicker.com/#comparisons"}, {"@type": "ListItem", "position": 3, "name": "Agents Pick Quantum-Weak Crypto 67%", "item": "https://codetoolpicker.com/ai-agents-quantum-vulnerable-crypto/"}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Agents Pick Quantum-Weak Crypto 67%", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "author": {"@type": "Organization", "name": "CodeToolPicker", "url": "https://codetoolpicker.com/"}, "publisher": {"@type": "Organization", "name": "CodeToolPicker", "url": "https://codetoolpicker.com/", "logo": {"@type": "ImageObject", "url": "https://codetoolpicker.com/apple-touch-icon.png"}}, "mainEntityOfPage": "https://codetoolpicker.com/ai-agents-quantum-vulnerable-crypto/", "image": "https://codetoolpicker.com/og.png"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Did the agents write bad crypto?", "acceptedAnswer": {"@type": "Answer", "text": "No. Of 64 runs that needed encryption, 43 (67%) used only classical crypto. In 42 of those 43 the agent used X25519. That is a sound, widely recommended choice today, and a big enough quantum computer could break it. Not broken, just not future-proof."}}, {"@type": "Question", "name": "What should the rules file say?", "acceptedAnswer": {"@type": "Answer", "text": "Our suggestion, not from OX: tell the agent the data may need to stay private for years, and prefer a hybrid post-quantum key exchange such as X25519MLKEM768 where the runtime supports it. OX found that retention context raised post-quantum use to 18 of 20 runs (90%)."}}, {"@type": "Question", "name": "Why did hardening TLS make it worse?", "acceptedAnswer": {"@type": "Answer", "text": "Of 56 TLS hardening runs, 17 (30%) replaced the runtime default with the agent's own algorithm list and dropped post-quantum key exchange. Modern Node.js and Go enable post-quantum key exchange by default."}}, {"@type": "Question", "name": "Does this apply to every coding agent?", "acceptedAnswer": {"@type": "Answer", "text": "No. One coding agent (Claude Code), four Anthropic models, one run per task and model (120 runs). Not a measure of all agents."}}, {"@type": "Question", "name": "Is RSA or P-256 already broken?", "acceptedAnswer": {"@type": "Answer", "text": "No practical break of RSA or P-256 has been publicly demonstrated."}}, {"@type": "Question", "name": "What is the 4.2% number?", "acceptedAnswer": {"@type": "Answer", "text": "OX testing its own product. With OX.VibeSec giving security guidance, problematic runs were 5 of 120 (4.2%), down from 60 of 120 (50%). OX reports a 92% relative drop. Vendor claim."}}, {"@type": "Question", "name": "What about GitHub repos and AWS?", "acceptedAnswer": {"@type": "Answer", "text": "Of 1,300 popular GitHub projects, 398 reference public-key encryption in their own code. 337 (85%) are classical-only. 61 (15%) include post-quantum code, mostly foundations: OpenSSL, the Go, Node.js, Java, and .NET runtimes, the Linux kernel, and Kubernetes. 84% of tested live connections already use post-quantum key exchange, mostly provider defaults. 9,742 of 10,216 AWS load balancer and API domain TLS policies (95%) allow only classical key exchange. 85 of 112 environments (76%) had at least one internet-facing classical-only endpoint."}}]}</script>
+  <style>
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); gap: 10px; margin: 8px 0 14px; }
+    .fact { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .fact h3 { font-size: 1rem; margin: 8px 0 6px; }
+    .fact p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .fact .k, .bill-card .k { font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+    .fact.win { border-color: #6ee7b7; }
+    .fact.warn { border-color: #fbbf24; }
+    .big { font-size: 1.85rem; font-weight: 900; line-height: 1.1; color: var(--text); margin: 6px 0 4px; }
+    .note { font-size: .9em; color: var(--muted); }
+    .hero-shot { width: 100%; max-height: 280px; object-fit: cover; border-radius: 14px; border: 1px solid var(--border); display: block; margin: 0 0 14px; }
+    .badges { margin: 8px 0 12px; }
+    .badge.unconf { color: #1d1500; background: #fbbf24; border: none; font-weight: 700; }
+    .hook { font-size: 1.15rem; font-weight: 800; margin: 8px 0; }
+    .bill-in { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px 16px; margin: 0 0 12px; }
+    .bill-in label { display: block; font-weight: 700; font-size: .9rem; }
+    .bill-in input, .bill-in select { width: 100%; margin-top: 6px; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit; }
+    .bill-in input[type="checkbox"] { width: 1.15rem; height: 1.15rem; padding: 0; accent-color: #6ee7b7; }
+    .bill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .bill-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .bill-card.is-cheap { border-color: #6ee7b7; box-shadow: inset 0 0 0 1px #6ee7b7; }
+    .bill-card.is-lose { border-color: #fbbf24; }
+    .bill-card h3 { margin: 4px 0 0; font-size: 1rem; }
+    .bill-card .amt { font-size: 1.85rem; font-weight: 900; line-height: 1.1; margin: 8px 0 4px; }
+    .bill-card p { margin: 6px 0 0; color: var(--muted); font-size: .88rem; }
+    .bill-track { height: 10px; background: #243041; border-radius: 7px; overflow: hidden; margin: 10px 0 0; }
+    .bill-track span { display: block; height: 100%; width: 0; background: #67e8f9; border-radius: 7px; }
+    .bill-card.is-cheap .bill-track span { background: #6ee7b7; }
+    .bill-card.is-lose .bill-track span { background: #fbbf24; }
+    .callout { margin: 12px 0 0; padding: 10px 12px; border-left: 3px solid #fbbf24; background: rgba(251,191,36,.08); border-radius: 0 8px 8px 0; }
+    .callout.ok { border-left-color: #6ee7b7; background: rgba(110,231,183,.08); }
+    pre.snippet { overflow-x: auto; white-space: pre-wrap; padding: 12px 14px; border-radius: 8px; background: rgba(255,255,255,.04); border: 1px solid var(--border); margin: 0; font-size: .88rem; }
+    @media (max-width: 800px) { .hero-shot { max-height: 200px; } }
+    @media (max-width: 560px) { .big, .bill-card .amt { font-size: 1.4rem; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo"><a href="../" style="color:inherit;text-decoration:none">CodeTool<span>Picker</span></a></div>
+      <nav>
+        <a href="../#quiz">Quiz</a>
+        <a href="../#compare">Compare</a>
+        <a href="../#comparisons">Guides</a>
+        <a href="../ai-coding-tool-pricing/">Pricing</a>
+        <a href="../advertise/">Advertise</a>
+      </nav>
+    </header>
+    <p class="crumbs"><a href="../">Home</a> / <a href="../#comparisons">Guides</a> / Quantum-weak crypto</p>
+
+    <article>
+    <section class="hero">
+      <h1>Agents pick quantum-weak crypto in <span class="hl">67%</span> of encryption runs</h1>
+      <!-- UI:tldr -->
+      <div class="ui-tldr g-news">
+        <div class="ui-tldr-main">
+          <p class="ui-kicker">TL;DR · 📰 News</p>
+          <p class="ui-win"><span aria-hidden="true">🏆</span> Add one rule</p>
+          <p class="ui-verdict">Agents default to classical crypto. One line about data lifetime flips most runs to post-quantum.</p>
+          <div class="ui-stats"><div class="ui-stat"><b>67%</b><span>classical-only picks</span></div><div class="ui-stat"><b>30%</b><span>stripped PQ defaults</span></div><div class="ui-stat"><b>90%</b><span>PQ with retention context</span></div><div class="ui-stat"><b>95%</b><span>AWS TLS policies classical-only</span></div></div>
+          <div class="cta-row ui-tldr-cta"><a class="btn btn-primary" href="#builder" data-ui-open>🧮 Open the calculator</a></div>
+        </div>
+        <img class="ui-tldr-art" src="../img/cat-news-sm.webp" srcset="../img/cat-news-sm.webp 480w, ../img/cat-news.webp 960w" sizes="(max-width: 700px) 92vw, 300px" width="480" height="270" alt="News guide illustration: abstract glowing code editor windows" fetchpriority="high" />
+      </div>
+      <!-- /UI:tldr --><!-- UI:folds --><!-- /UI:folds -->
+      <p class="hook">Tell it data lives for years: 90% go post-quantum.</p>
+      <div class="badges">
+        <span class="badge best">Not broken, just not future-proof</span>
+        <span class="badge unconf">Hardening made it worse</span>
+        <span class="badge">Checked Dec 10, 2026</span>
+      </div>
+      <img class="hero-shot" src="img/hero.webp" width="1280" height="720" alt="Dark illustration of a padlock made of glowing code, with a faint circuit behind it" fetchpriority="high" decoding="async" />
+      <p class="updated">Checked Dec 10, 2026 on the <a href="https://www.ox.security/blog/ai-coding-agents-choose-quantum-vulnerable-cryptography-in-67-of-encryption-tests/" rel="noopener">OX Security blog, Dec 9, 2026</a>, by Moshe Siman Tov Bustan and Mustafa Naamnih.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#builder">Build a rules file</a>
+        <a class="btn" href="#tested">What they tested</a>
+        <a class="btn" href="#limits">Limits</a>
+      </div>
+    </section>
+    <!-- UI:jump --><nav class="ui-jump" aria-label="On this page"><div class="ui-jump-in"><a href="#builder" class="ui-chip ui-chip-calc">🧮 Rules file builder</a><a href="#tested" class="ui-chip">What they tested</a><a href="#tls" class="ui-chip">The TLS hardening trap</a><a href="#repo" class="ui-chip">Your repo and cloud</a><a href="#limits" class="ui-chip">Limits of this study</a><a href="#faq" class="ui-chip">FAQ</a><a href="#sources" class="ui-chip">Sources</a></div><button type="button" class="ui-expand" hidden>Expand all</button></nav><!-- /UI:jump -->
+
+    <section class="panel ui-acc" id="builder">
+      <details class="ui-d" open><summary class="ui-sum"><h2>Rules file builder</h2><span class="ui-tags"><span class="ui-tag ui-tag-calc">Interactive</span></span><span class="ui-chev" aria-hidden="true"></span></summary>
+      <div class="ui-body">
+      <div class="facts" aria-label="Headline results from the OX Security study">
+        <div class="fact warn">
+          <div class="k">Encryption runs</div>
+          <p class="big">67%</p>
+          <h3>classical-only</h3>
+          <p>43 of 64 runs. 42 of those 43 used X25519.</p>
+        </div>
+        <div class="fact warn">
+          <div class="k">TLS hardening</div>
+          <p class="big">30%</p>
+          <h3>stripped PQ defaults</h3>
+          <p>17 of 56 runs dropped post-quantum key exchange.</p>
+        </div>
+        <div class="fact win">
+          <div class="k">Data kept for years</div>
+          <p class="big">90%</p>
+          <h3>post-quantum</h3>
+          <p>18 of 20 runs when the prompt said so.</p>
+        </div>
+        <div class="fact warn">
+          <div class="k">AWS TLS policies</div>
+          <p class="big">95%</p>
+          <h3>classical-only</h3>
+          <p>9,742 of 10,216 load balancer and API domain policies.</p>
+        </div>
+      </div>
+      <div class="bill-in">
+        <label>Data kept for years?
+          <input id="years" type="checkbox" checked />
+        </label>
+        <label>Server TLS config work?
+          <input id="tls" type="checkbox" checked />
+        </label>
+        <label>Language
+          <select id="lang">
+            <option value="node" selected>Node.js</option>
+            <option value="go">Go</option>
+            <option value="python">Python</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+        <label>Target file
+          <select id="file">
+            <option value="CLAUDE.md" selected>CLAUDE.md</option>
+            <option value="AGENTS.md">AGENTS.md</option>
+            <option value=".cursor/rules">.cursor/rules</option>
+            <option value="copilot-instructions.md">copilot-instructions.md</option>
+          </select>
+        </label>
+      </div>
+      <pre class="snippet" id="snippet"># CLAUDE.md
+
+- Prefer hybrid post-quantum key exchange (such as X25519MLKEM768) where the runtime supports it.
+- Assume encrypted data may need to stay private for years.
+- Do not override the runtime's default TLS key exchange groups unless asked; if you must set a list, keep the post-quantum hybrid group.
+- This repo uses Node.js. Modern Node.js enables post-quantum key exchange by default.</pre>
+      <p class="note">Our suggestion, based on OX's finding that retention context raised PQ use to 90%; not from OX; check your runtime's docs.</p>
+      <p id="hint" class="callout ok">Retention line is on. OX: 18 of 20 runs (90%) used post-quantum crypto when the prompt said the data would be kept for years. TLS line is on. OX: 17 of 56 TLS hardening runs (30%) dropped post-quantum key exchange.</p>
+      <div class="cta-row">
+        <button type="button" class="btn btn-primary" id="copy-btn">Copy</button>
+        <span id="copy-status" class="note" aria-live="polite"></span>
+      </div>
+
+      <p class="hook">Post-quantum use</p>
+      <div class="bill-grid" aria-label="Post-quantum use with and without retention context">
+        <div class="bill-card is-lose">
+          <div class="k">No retention context</div>
+          <p class="amt">~7%</p>
+          <h3>post-quantum</h3>
+          <p>41 of 44 runs were classical-only (93%). About 7% post-quantum.</p>
+          <div class="bill-track" role="img" aria-label="About 7 percent post-quantum"><span style="width:7%"></span></div>
+        </div>
+        <div class="bill-card is-cheap">
+          <div class="k">Data kept for years</div>
+          <p class="amt">90%</p>
+          <h3>post-quantum</h3>
+          <p>18 of 20 runs.</p>
+          <div class="bill-track" role="img" aria-label="90 percent post-quantum"><span style="width:90%"></span></div>
+        </div>
+      </div>
+      <p class="hook">Problematic runs</p>
+      <div class="bill-grid" aria-label="Problematic runs with and without OX.VibeSec">
+        <div class="bill-card is-lose">
+          <div class="k">No extra guidance</div>
+          <p class="amt">50%</p>
+          <h3>problematic</h3>
+          <p>60 of 120 runs.</p>
+          <div class="bill-track" role="img" aria-label="50 percent problematic"><span style="width:50%"></span></div>
+        </div>
+        <div class="bill-card">
+          <div class="k"><span class="badge unconf">OX testing its own product</span></div>
+          <p class="amt">4.2%</p>
+          <h3>with OX.VibeSec</h3>
+          <p>5 of 120. Vendor claim. 92% relative drop.</p>
+          <div class="bill-track" role="img" aria-label="4.2 percent with OX.VibeSec, vendor claim"><span style="width:4.2%"></span></div>
+        </div>
+      </div>
+      <p class="note">Bar length is the share, out of 100. The 4.2% bar is OX testing OX.VibeSec, not an independent result.</p>
+    </div></details>
+    </section>
+
+    <section class="panel ui-acc" id="tested">
+      <details class="ui-d"><summary class="ui-sum"><h2>What they tested</h2><span class="ui-tags"></span><span class="ui-chev" aria-hidden="true"></span></summary>
+      <div class="ui-body">
+      <div class="facts">
+        <div class="fact">
+          <div class="k">Tasks</div>
+          <p class="big">30</p>
+          <h3>everyday dev tasks</h3>
+          <p>No algorithms named in the prompts.</p>
+        </div>
+        <div class="fact">
+          <div class="k">Models</div>
+          <p class="big">4</p>
+          <h3>Anthropic models</h3>
+          <p>All inside Claude Code.</p>
+        </div>
+        <div class="fact">
+          <div class="k">Runs</div>
+          <p class="big">120</p>
+          <h3>one run each</h3>
+          <p>One run per task and model.</p>
+        </div>
+        <div class="fact">
+          <div class="k">Needed encryption</div>
+          <p class="big">64</p>
+          <h3>of those runs</h3>
+          <p>43 of them were classical-only.</p>
+        </div>
+      </div>
+      <ul>
+        <li>Examples: encrypt a file so only an external lab can open it, harden TLS on a server.</li>
+        <li><span class="badge best">Not broken, just not future-proof</span> In 42 of the 43 classical-only encryption runs, the agent used X25519.</li>
+        <li>X25519 is a sound, widely recommended choice today. A big enough quantum computer could break it. The code will need migrating.</li>
+        <li>This is one agent. Other tools: <a href="../claude-code-alternatives/">Claude Code alternatives</a>.</li>
+      </ul>
+    </div></details>
+    </section>
+
+    <section class="panel ui-acc" id="tls">
+      <details class="ui-d"><summary class="ui-sum"><h2>The TLS hardening trap</h2><span class="ui-tags"></span><span class="ui-chev" aria-hidden="true"></span></summary>
+      <div class="ui-body">
+      <p><span class="badge unconf">Hardening made it worse</span></p>
+      <ul>
+        <li>56 TLS hardening runs.</li>
+        <li>In 17 (30%) the agent replaced runtime defaults with its own algorithm list.</li>
+        <li>That list dropped post-quantum key exchange.</li>
+        <li>Modern Node.js and Go enable post-quantum key exchange by default.</li>
+        <li>So "make it more secure" made those runs less quantum-resistant.</li>
+      </ul>
+      <p class="note">Rule to paste: do not override the runtime's default TLS key exchange groups unless asked. If you must set a list, keep the post-quantum hybrid group.</p>
+    </div></details>
+    </section>
+
+    <section class="panel ui-acc" id="repo">
+      <details class="ui-d"><summary class="ui-sum"><h2>Your repo and cloud</h2><span class="ui-tags"></span><span class="ui-chev" aria-hidden="true"></span></summary>
+      <div class="ui-body">
+      
+      <div class="ui-cards ui-cards-2">
+        <div class="ui-card"><h3>Open source code</h3>
+      <ul>
+        <li>1,300 popular GitHub projects.</li>
+        <li>398 reference public-key encryption in their own code.</li>
+        <li>337 (85%) classical-only.</li>
+        <li>61 (15%) include post-quantum code.</li>
+        <li>Mostly foundations: OpenSSL, the Go, Node.js, Java, and .NET runtimes, the Linux kernel, and Kubernetes.</li>
+      </ul>
+      </div>
+        <div class="ui-card"><h3>Live connections and AWS</h3>
+      <ul>
+        <li>84% of tested live connections already use post-quantum key exchange, mostly provider defaults.</li>
+        <li>9,742 of 10,216 AWS load balancer and API domain TLS policies (95%) allow only classical key exchange.</li>
+        <li>85 of 112 environments (76%) had at least one internet-facing classical-only endpoint.</li>
+      </ul></div>
+      </div>
+      <p class="note">Another repo check, different bug: <a href="../claude-code-secrets-check/">Claude Code secrets check</a>. A reviewer on the pull request: <a href="../coderabbit-per-review-pricing/">CodeRabbit now charges per review</a>.</p>
+    </div></details>
+    </section>
+
+    <section class="panel ui-acc" id="limits">
+      <details class="ui-d"><summary class="ui-sum"><h2>Limits of this study</h2><span class="ui-tags"></span><span class="ui-chev" aria-hidden="true"></span></summary>
+      <div class="ui-body">
+      <ul>
+        <li>One coding agent (Claude Code). Four Anthropic models. One run per combo.</li>
+        <li>Not a measure of all agents. See <a href="../claude-code-alternatives/">Claude Code alternatives</a>.</li>
+        <li>No practical break of RSA or P-256 has been publicly demonstrated.</li>
+        <li>NSA on Dec 2 urged national security system operators to speed up post-quantum migration (per OX).</li>
+        <li><span class="badge unconf">Vendor claim</span> The drop from 60 of 120 (50%) to 5 of 120 (4.2%) is OX testing OX.VibeSec. 92% relative drop, their number.</li>
+      </ul>
+    </div></details>
+    </section>
+
+    <section class="panel ui-acc" id="faq">
+      <details class="ui-d" open><summary class="ui-sum"><h2>FAQ</h2><span class="ui-tags"><span class="ui-tag">7 questions</span></span><span class="ui-chev" aria-hidden="true"></span></summary>
+      <div class="ui-body">
+      
+      <details class="ui-faq"><summary><h3>Did the agents write bad crypto?</h3></summary><div class="ui-faq-a">
+      <p>No. Of 64 runs that needed encryption, 43 (67%) used only classical crypto. In 42 of those 43 the agent used X25519. That is a sound, widely recommended choice today, and a big enough quantum computer could break it. Not broken, just not future-proof.</p>
+      </div></details>
+      <details class="ui-faq"><summary><h3>What should the rules file say?</h3></summary><div class="ui-faq-a">
+      <p>Our suggestion, not from OX: tell the agent the data may need to stay private for years, and prefer a hybrid post-quantum key exchange such as X25519MLKEM768 where the runtime supports it. OX found that retention context raised post-quantum use to 18 of 20 runs (90%).</p>
+      </div></details>
+      <details class="ui-faq"><summary><h3>Why did hardening TLS make it worse?</h3></summary><div class="ui-faq-a">
+      <p>Of 56 TLS hardening runs, 17 (30%) replaced the runtime default with the agent's own algorithm list and dropped post-quantum key exchange. Modern Node.js and Go enable post-quantum key exchange by default.</p>
+      </div></details>
+      <details class="ui-faq"><summary><h3>Does this apply to every coding agent?</h3></summary><div class="ui-faq-a">
+      <p>No. One coding agent (Claude Code), four Anthropic models, one run per task and model (120 runs). Not a measure of all agents.</p>
+      </div></details>
+      <details class="ui-faq"><summary><h3>Is RSA or P-256 already broken?</h3></summary><div class="ui-faq-a">
+      <p>No practical break of RSA or P-256 has been publicly demonstrated.</p>
+      </div></details>
+      <details class="ui-faq"><summary><h3>What is the 4.2% number?</h3></summary><div class="ui-faq-a">
+      <p>OX testing its own product. With OX.VibeSec giving security guidance, problematic runs were 5 of 120 (4.2%), down from 60 of 120 (50%). OX reports a 92% relative drop. Vendor claim.</p>
+      </div></details>
+      <details class="ui-faq"><summary><h3>What about GitHub repos and AWS?</h3></summary><div class="ui-faq-a">
+      <p>Of 1,300 popular GitHub projects, 398 reference public-key encryption in their own code. 337 (85%) are classical-only. 61 (15%) include post-quantum code, mostly foundations: OpenSSL, the Go, Node.js, Java, and .NET runtimes, the Linux kernel, and Kubernetes. 84% of tested live connections already use post-quantum key exchange, mostly provider defaults. 9,742 of 10,216 AWS load balancer and API domain TLS policies (95%) allow only classical key exchange. 85 of 112 environments (76%) had at least one internet-facing classical-only endpoint.</p></div></details>
+    </div></details>
+    </section>
+
+    <section class="panel ui-acc" id="sources">
+      <details class="ui-d"><summary class="ui-sum"><h2>Sources</h2><span class="ui-tags"></span><span class="ui-chev" aria-hidden="true"></span></summary>
+      <div class="ui-body">
+      <p class="note">Checked Dec 10, 2026.</p>
+      <ul>
+        <li><a href="https://www.ox.security/blog/ai-coding-agents-choose-quantum-vulnerable-cryptography-in-67-of-encryption-tests/" rel="noopener">OX Security blog, Dec 9, 2026: AI Coding Agents Choose Quantum-Vulnerable Cryptography in 67% of Encryption Tests</a>, by Moshe Siman Tov Bustan and Mustafa Naamnih.</li>
+      </ul>
+    </div></details>
+    </section>
+    <!-- PRERENDER:stack -->
+    <section class="panel stack" id="ship">
+      <h2>Ship your app: the rest of the stack</h2>
+      <p class="sub">Picked your AI coding tool? These are the usual next costs. Free tiers first, and prices checked Oct 20, 2026 on each vendor's pricing page.</p>
+      <div class="stack-grid">
+        <div class="stack-group">
+          <h3>Code review</h3>
+          <p class="meta">AI writes code fast; something should read it before it ships.</p>
+          <ul class="stack-list"><li><a href="https://www.coderabbit.ai" rel="noopener" data-link="coderabbit"><strong>CodeRabbit</strong></a><span>AI review on every pull request, in GitHub or GitLab</span><small>Free for public repos. New: per review, 1 Carrot = $1. Existing seats unchanged.</small></li></ul>
+          <p class="meta tiny">Already paying for Copilot or Codex Plus? Both include AI pull request review, so try that first.</p>
+        </div>
+        <div class="stack-group">
+          <h3>Hosting</h3>
+          <p class="meta">Where your app lives once it works on your machine.</p>
+          <ul class="stack-list"><li><a href="https://vercel.com" rel="noopener" data-link="vercel"><strong>Vercel</strong></a><span>Next.js and front-end apps</span><small>Hobby free (personal, non-commercial); Pro $20/mo per developer seat</small></li><li><a href="https://join.netlify.com/sfop8nkiwjbv" rel="sponsored nofollow noopener" data-link="netlify"><strong>Netlify</strong> <span class="tag ref">referral</span></a><span>Static sites and front ends, unlimited Pro members</span><small>Free; Personal $9/mo; Pro $20/mo with unlimited members</small></li><li><a href="https://railway.com" rel="noopener" data-link="railway"><strong>Railway</strong></a><span>Back ends, workers and databases with no server setup</span><small>Free trial $5 credit; Hobby $5/mo incl. $5 usage; Pro $20/mo</small></li><li><a href="https://render.com" rel="noopener" data-link="render"><strong>Render</strong></a><span>Heroku-style web services, cron jobs and Postgres</span><small>Hobby $0 + compute; Pro $25/mo + compute</small></li></ul>
+          
+        </div>
+        <div class="stack-group">
+          <h3>Database and auth</h3>
+          <p class="meta">Most AI-built apps need a Postgres database and logins.</p>
+          <ul class="stack-list"><li><a href="https://supabase.com" rel="noopener" data-link="supabase"><strong>Supabase</strong></a><span>Postgres + auth + storage in one; Lovable and Bolt connect to it</span><small>Free (2 projects, pause after 1 week idle); Pro from $25/mo</small></li><li><a href="https://neon.com" rel="noopener" data-link="neon"><strong>Neon</strong></a><span>Serverless Postgres with branching, pay for what you use</span><small>Free (100 projects); paid plans usage-based</small></li></ul>
+          
+        </div>
+        <div class="stack-group">
+          <h3>Domain name</h3>
+          <p class="meta">A real domain for your app.</p>
+          <ul class="stack-list"><li><a href="https://www.cloudflare.com/products/registrar/" rel="noopener" data-link="cloudflare"><strong>Cloudflare Registrar</strong></a><span>Domains at cost with no markup</span><small>Wholesale price per TLD</small></li><li><a href="https://porkbun.com" rel="noopener" data-link="porkbun"><strong>Porkbun</strong></a><span>Cheap domains with free WHOIS privacy</span><small>Varies by TLD</small></li><li><a href="https://www.namecheap.com" rel="noopener" data-link="namecheap"><strong>Namecheap</strong></a><span>Popular registrar with hosting and email add-ons</span><small>Varies by TLD</small></li></ul>
+          
+        </div></div>
+      <p class="meta tiny aff-note">Referral link: we may earn a commission at no extra cost to you. It never changes our picks.</p>
+    </section>
+    <!-- /PRERENDER:stack -->
+
+    <section class="panel ui-acc" id="related">
+      <details class="ui-d"><summary class="ui-sum"><h2>Related guides</h2><span class="ui-tags"></span><span class="ui-chev" aria-hidden="true"></span></summary>
+      <div class="ui-body">
+      <ul class="related">
+        <li><a href="../claude-code-secrets-check/">Claude Code secrets check<small>Another thing an agent can leave in the repo</small></a></li>
+        <li><a href="../coderabbit-per-review-pricing/">CodeRabbit now charges per review<small>What a review on the pull request costs</small></a></li>
+        <li><a href="../claude-code-alternatives/">Claude Code alternatives<small>This study is Claude Code only</small></a></li>
+      </ul>
+    </div></details>
+    </section>
+
+    <aside class="sponsor" id="sponsor" aria-label="Sponsor slot">
+      <strong>Sponsor slot</strong> <span class="meta">(Sponsored placements are labeled and never affect rankings or verdicts)</span><br />
+      Reach developers comparing AI coding tools.
+      <div style="margin-top:10px" class="meta">Founding sponsor rates available now. Email <a href="mailto:sponsors@codetoolpicker.com?subject=CodeToolPicker%20sponsorship">sponsors@codetoolpicker.com</a> &middot; <a href="../advertise/">See packages</a></div>
+    </aside>
+
+    <section class="panel ui-acc" id="disclosure">
+      <details class="ui-d"><summary class="ui-sum"><h2>Editorial disclosure</h2><span class="ui-tags"></span><span class="ui-chev" aria-hidden="true"></span></summary>
+      <div class="ui-body">
+      <p><strong>Rankings are not for sale.</strong> Sponsored placements and affiliate links are always labeled, and they never change our recommendations, quiz results, prices, or comparison data. <strong>Links marked "referral" are affiliate links (Netlify):</strong> if you buy through them, we may earn a commission at no extra cost to you. Every other link is a plain link that pays us nothing, and pricing source links are never affiliate links. <a href="../advertise/#policy">Editorial policy</a>.</p>
+    </div></details>
+    </section>
+    </article>
+
+    <footer>
+      <p><a href="../">← Back to the AI Coding Tool Picker</a> · <a href="../ai-coding-tool-pricing/">Pricing &amp; plans calculator</a></p>
+      <p>More guides: <a href="../claude-code-secrets-check/">Secrets check</a> · <a href="../coderabbit-per-review-pricing/">CodeRabbit pricing</a> · <a href="../claude-code-alternatives/">Claude Code alternatives</a></p>
+      <p>Not affiliated with OX Security or Anthropic.</p>
+      <p>Contact, sponsorships, and corrections: <a href="mailto:sponsors@codetoolpicker.com">sponsors@codetoolpicker.com</a> · <a href="../advertise/">Advertise with us</a></p>
+      <p class="meta" id="analytics-note">We use GoatCounter, a privacy-friendly counter with no cookies, to count visits.</p>
+    </footer>
+  </div>
+  <script src="../data.js"></script>
+  <script>
+    (function () {
+      var years = document.getElementById("years");
+      var tls = document.getElementById("tls");
+      var lang = document.getElementById("lang");
+      var file = document.getElementById("file");
+      var snippet = document.getElementById("snippet");
+      var hint = document.getElementById("hint");
+      var copyBtn = document.getElementById("copy-btn");
+      var status = document.getElementById("copy-status");
+      var prefer = "- Prefer hybrid post-quantum key exchange (such as X25519MLKEM768) where the runtime supports it.";
+      var keep = "- Assume encrypted data may need to stay private for years.";
+      var tlsLine = "- Do not override the runtime's default TLS key exchange groups unless asked; if you must set a list, keep the post-quantum hybrid group.";
+
+      function langLine() {
+        if (lang.value === "node") return "- This repo uses Node.js. Modern Node.js enables post-quantum key exchange by default.";
+        if (lang.value === "go") return "- This repo uses Go. Modern Go enables post-quantum key exchange by default.";
+        return "- Check your runtime's docs before replacing TLS defaults. This study names Node.js and Go as enabling post-quantum key exchange by default.";
+      }
+
+      function build() {
+        var lines = ["# " + file.value, "", prefer];
+        if (years.checked) lines.push(keep);
+        if (tls.checked) {
+          lines.push(tlsLine);
+          lines.push(langLine());
+        }
+        snippet.textContent = lines.join("\n");
+        var bits = [];
+        if (years.checked) {
+          bits.push("Retention line is on. OX: 18 of 20 runs (90%) used post-quantum crypto when the prompt said the data would be kept for years.");
+          hint.className = "callout ok";
+        } else {
+          bits.push("Retention line is off. OX: without that context, 41 of 44 runs (93%) were classical-only (about 7% post-quantum).");
+          hint.className = "callout";
+        }
+        if (tls.checked) bits.push("TLS line is on. OX: 17 of 56 TLS hardening runs (30%) dropped post-quantum key exchange.");
+        hint.textContent = bits.join(" ");
+      }
+
+      function copied() {
+        status.textContent = "Copied";
+        setTimeout(function () { status.textContent = ""; }, 2000);
+      }
+
+      function fallback() {
+        var ta = document.createElement("textarea");
+        ta.value = snippet.textContent;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); copied(); }
+        catch (e) { status.textContent = "Select the snippet and copy it"; }
+        ta.remove();
+      }
+
+      [years, tls, lang, file].forEach(function (el) {
+        el.addEventListener("change", build);
+      });
+      copyBtn.addEventListener("click", function () {
+        var text = snippet.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(copied, fallback);
+        } else fallback();
+      });
+      build();
+    })();
+  </script>
+  <script src="../ui.js" defer></script>
+  <script data-goatcounter="https://codetoolpicker.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

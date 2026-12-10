@@ -40,6 +40,7 @@ window.TOOL_BADGES = {
 };
 
 window.GUIDES = [
+  { slug: "ai-agents-quantum-vulnerable-crypto", title: "Agents Pick Quantum-Weak Crypto 67%", hook: "Tell it data lives for years: 90% go post-quantum.", cat: "news", tools: ["claude"], date: "2026-12-10", icon: "🔐" },
   { slug: "coderabbit-per-review-pricing", title: "CodeRabbit Now Charges Per Review", hook: "$1 a review. Seats win past 24 a dev.", cat: "pricing", tools: ["all"], date: "2026-12-09", icon: "🥕" },
   { slug: "copilot-fusion-max-cost-per-task", title: "Copilot Fusion Max: #1 for Less", hook: "#1 at $4.13 a task. Opus 5.5 costs $12.61.", cat: "models", tools: ["copilot", "claude", "gemini"], date: "2026-12-08", icon: "🔀" },
   { slug: "frontiercs-2-beat-the-paper-authors", title: "Agents vs Paper Authors: Who Wins", hook: "$2.08 Sol ties a $9.44 Carbon", cat: "models", tools: ["codex", "claude", "gemini"], date: "2026-12-07", icon: "🧪" },
