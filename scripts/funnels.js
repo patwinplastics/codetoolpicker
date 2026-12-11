@@ -35,6 +35,7 @@ module.exports = function funnels(root) {
     "mai-code-2-vs-code-2-flash/index.html": { base: "../", tools: ["copilot", "cursor", "claude-code"], stack: DEV },
     "gpt-6-2-astra-vs-sol/index.html": { base: "../", tools: ["codex", "copilot", "cursor"], stack: DEV },
     "terminal-bench-4-1-cost-per-point/index.html": { base: "../", tools: ["codex", "copilot", "antigravity", "claude-code", "windsurf"], stack: DEV },
+    "lumo-code-vs-claude-code/index.html": { base: "../", stack: DEV },
     "ai-agents-quantum-vulnerable-crypto/index.html": { base: "../", stack: DEV },
     "coderabbit-per-review-pricing/index.html": { base: "../", stack: DEV },
     "copilot-fusion-max-cost-per-task/index.html": { base: "../", tools: ["copilot", "claude-code", "antigravity", "windsurf"], stack: DEV },

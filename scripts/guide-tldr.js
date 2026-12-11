@@ -7,6 +7,7 @@
 //   stats   3 or 4 [big value, small label] pairs. Only numbers that are on the page.
 // Every fact must already be on the page. No em dashes.
 module.exports = {
+  "lumo-code-vs-claude-code": { win: "Private-code teams", verdict: "Open source, Swiss/EU servers, bring any model. No public coding benchmarks yet, so test before you switch.", stats: [["$39.99", "Ultra per month"], ["$50", "API credit included"], ["$1.50/$5", "Max per 1M tokens"], ["0", "training on requests (Proton says)"]] },
   "ai-agents-quantum-vulnerable-crypto": { win: "Add one rule", verdict: "Agents default to classical crypto. One line about data lifetime flips most runs to post-quantum.", stats: [["67%", "classical-only picks"], ["30%", "stripped PQ defaults"], ["90%", "PQ with retention context"], ["95%", "AWS TLS policies classical-only"]] },
   "coderabbit-per-review-pricing": { win: "Low-volume teams", verdict: "Under 24 reviews per dev a month, per-review beats old seats. Re-reviews count, so heavy teams pay more.", stats: [["$1", "per review, Essentials"], ["$3", "per review, Advanced"], ["24", "reviews per dev, break-even (our math)"], ["5", "auto re-reviews before pause"]] },
   "copilot-fusion-max-cost-per-task": { win: "Copilot Fusion Max", verdict: "Top score at a third of Opus 5.5's cost, but it only wins on long terminal tasks.", stats: [["$4.13", "per task, list price"], ["60", "index score, #1 of 17"], ["30 min", "per task"], ["30% off", "through Dec 31"]] },
